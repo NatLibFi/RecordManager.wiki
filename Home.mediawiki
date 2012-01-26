@@ -1,0 +1,24 @@
+== Introduction ==
+
+RecordManager provides metadata management functionality that can be useful e.g. for getting data into the search index of a discovery service. It uses MongoDB as the database for storing and processing the metadata. Multiple record formats can be used with pluggable record drivers. RecordManager provides the following main functions:
+* Harvest records using OAI-PMH protocol
+* Import records from files
+* Split records using XSLT
+* Normalize records using XSLT
+* Deduplicate records using the fancy built-in algorithm
+* Export records to files
+* Directly update a Solr index
+
+== Installation == 
+
+See the accompanying INSTALL file for short installation instructions.
+
+== Usage ==
+
+Here are some basic instructions for using RecordManager.
+
+The idea of RecordManager is 
+
+== Additional Information ==
+
+Installing MongoDB on MAMP in Mac OS X: http://www.davidgolding.net/mongodb/installing-mongodb-on-mamp-1-9-5.html
