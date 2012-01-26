@@ -32,6 +32,7 @@ Here is a sample configuration for an OAI-PMH repository providing records in MA
     componentParts = as_is
 
 The harvesting can be started with the harvest command (if the source parameter is not provided, all data sources are harvested):
+
      php harvest.php --source=sampleinstitution
 
 Here is another sample for harvesting dublin core records that require some normalization:
