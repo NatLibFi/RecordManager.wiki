@@ -122,7 +122,7 @@ Data source settings can be divided to two categories, the OAI-PMH settings and 
     <td>verbose</td>
     <td>Can be set to true in order to log more detailed output while harvesting; this may be useful for troubleshooting purposes, but it defaults to false.</td>
   </tr>
-</table
+</table>
 
 ## RecordManager Settings
 
