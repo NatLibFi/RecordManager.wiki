@@ -16,15 +16,15 @@ See the accompanying INSTALL file for short installation instructions.
 
 # Configuration
 
-See the [Configuration](Configuration) wiki page for information on the settings. 
+See the [Configuration](wiki/Configuration) wiki page for information on the settings. 
 
 # Usage
 
-See the [Usage](Usage) wiki page for basic instructions. 
+See the [Usage](wiki/Usage) wiki page for basic instructions. 
 
 # Command Line Functions
 
-See the [Command Line Reference](Command Line) for more information.
+See the [Command Line Reference](wiki/Command Line) for more information.
 
 # Additional Information
 
