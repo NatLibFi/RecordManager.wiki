@@ -1,6 +1,6 @@
 # Directory Structure
 
-RecordManager directory structure is comprised of the base directory and a few subdirectories. The base directory contains the scripts that are used to drive RecordManager functions. See the [Command Line Reference](wiki/Command Line) for more information on the command line tools. The subdirectories serve different functions:
+RecordManager directory structure is comprised of the base directory and a few subdirectories. The base directory contains the scripts that are used to drive RecordManager functions. See the [Command Line Reference](Command Line) for more information on the command line tools. The subdirectories serve different functions:
 
 <table>
   <tr>
