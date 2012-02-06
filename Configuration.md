@@ -16,21 +16,6 @@ Data Source settings are further divided into two categories. The first category
     <th>Setting</th>
     <th>Description</th>
   </tr>
-; institution			
-; recordXPath           xpath expression used when loading records from a file to identify a single record (e.g. //record)
-; format				Record format in RecordManager
-; oaipmhTransformation  Transformation to be applied to the OAI-PMH responses (e.g. to strip namespaces)
-; preTransformation     Transformation to be applied to files to be imported (e.g. to strip namespaces)
-; recordSplitter        Transformation used to split records in import or OAI-PMH harvest
-; normalization			XSL Transformation to be applied to each record (optional)
-; dedup                 Whether to dedup records in this set
-; solrTransformation	XSL Transformation for solr updates (required for other than marc format)
-; componentParts        How to handle component parts:
-;                         as_is                No special handling
-;                         merge_all            Merge all component parts to their host records
-;                         merge_non_articles   Merge to host record unless article (including e-journal articles)
-;                         merge_non_earticles  Merge to host record unless e-journal article
-
   <tr>
     <td>institution</td>
     <td>The institution code mapped to the source. Institution code is used to identify the source during operations, and the code is also prepended to any ID's to make them unique.</td>
@@ -65,12 +50,26 @@ Data Source settings are further divided into two categories. The first category
   </tr>
   <tr>
     <td>componentParts</td>
-    <td>How component parts, if any, are handled in the data source during load to Solr:<br>
-as_is                No special handling (default)<br>
-merge_all            Merge all component parts to their host records<br>
-merge_non_articles   Merge to host record unless article (including e-journal articles)<br>
-merge_non_earticles  Merge to host record unless e-journal article<br>
-    </td>
+    <td>How component parts, if any, are handled in the data source during load to Solr:
+        <table>
+          <tr>
+            <td>as_is</td>
+            <td>No special handling (default)</td>
+          </tr>
+          <tr>
+            <td>merge_all</td>
+            <td>Merge all component parts to their host records</td>
+          </tr>
+          <tr>
+            <td>merge_non_articles</td>
+            <td>Merge to host record unless article (including e-journal articles)</td>
+          </tr>
+          <tr>
+            <td>merge_non_earticles</td>
+            <td>Merge to host record unless e-journal article</td>
+          </tr>
+        </table>
+</td>
   </tr>
 </table>
 
