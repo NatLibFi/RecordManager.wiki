@@ -1,0 +1,3 @@
+# Record Drivers
+
+Many RecordManager functions are based on record drivers that abstract many aspects of different formats. All record drivers are derived from the abstract BaseRecord class, which documents the required functionality. If deduplication or component part handling is not required, there are only a couple of methods that need to be implemented. See the BaseRecord.php file for comments, and other classes for examples.
