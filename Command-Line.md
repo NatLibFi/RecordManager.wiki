@@ -56,14 +56,7 @@ Parameters:
 
 The management program can be used to run renormalization, deduplication and Solr update process.
 
-Command to run: php harvest.php --func=...
-
-        echo "--func             renormalize|deduplicate|updatesolr\n";
-        echo "--source           Source ID to process\n";
-        echo "--all              Process all records regardless of their state (deduplicate)\n";
-        echo "--from             Override the date from which to run the update (updatesolr)\n";
-        echo "--single           Process only the given record id (deduplicate, updatesolr)\n";
-        echo "--verbose          Enable verbose output for debugging\n\n";
+Command to run: php manage.php --func=...
 
 <table>
   <tr>
@@ -87,7 +80,7 @@ Command to run: php harvest.php --func=...
   </tr>
   <tr>
     <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) or * if processing is to be run for all data sources</td>
+    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only</td>
   </tr>
   <tr>
     <td>all</td>
@@ -108,3 +101,51 @@ Command to run: php harvest.php --func=...
 </table>
 
 ## Export
+
+export --file=... --deleted=... --from=... [...]
+
+Parameters:
+
+--file              The file for records
+--deleted           The file for deleted record ID's
+--from              From date where to start the export
+--verbose           Enable verbose output
+--quiet             Quiet, no output apart from the data
+--skip              Skip x records to export only a "representative" subset
+--source            Export only the given source
+--single            Export single record with the given id
+
+The export program can be used to export data from the RecordManager database.
+
+Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012-01-01
+
+<table>
+  <tr>
+    <td>file</td>
+    <td>File to write the records to. Any existing file will be overwritten. --file=- can be used along with --quiet for using stdout with piping to further processing</td>
+  </tr>
+  <tr>
+    <td>deleted</td>
+    <td>File where ID's of any deleted records are written (one per line)</td>
+  </tr>
+  <tr>
+    <td>from</td>
+    <td>Date since last export so that only changes are exported.</td>
+  </tr>
+  <tr>
+    <td>quiet</td>
+    <td>Disable progress reports and any other messages</td>
+  </tr>
+  <tr>
+    <td>skip</td>
+    <td>Skip can be used to jump over x records per a single exported record to create a subset of records from the data source.</td>
+  </tr>
+  <tr>
+    <td>single</td>
+    <td>Export only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
+  </tr>
+  <tr>
+    <td>verbose</td>
+    <td>Print verbose output (for debugging purposes)</td>
+  </tr>
+</table>
