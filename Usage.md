@@ -1,8 +1,10 @@
-# Usage 
+# RecordManager Usage Examples
 
 Here are some basic instructions for using RecordManager. First of all, the general settings are entered in conf/recordmanager.ini and all data sources are defined in conf/datasources.ini. 
 
 The logging facility in RecordManager can send email alerts when fatal errors occur (configured in recordmanager.ini). This helps monitor the system when processes are run in unattended mode (e.g. from crontab).
+
+See [Configuration](Configuration) for more information on the configuration files.
 
 Here is a sample configuration for an OAI-PMH repository providing records in MARC format:
 
@@ -45,8 +47,20 @@ If normalization rules are changed, normalization can be re-executed without har
 
     php manage.php --func=renormalize --source=datasource
 
+Note that if deduplication is enabled for the data source, deduplication must be run after renormalization before the records will be sent to the Solr index in updatesolr function. 
+
 When all is done, let's update the Solr index with any new, changed or deleted records:
 
     php manage.php --func=updatesolr
 
 By default, RecordManager tracks last Solr update date and only processes new changes. --from parameter can be used to force processing from a given date (e.g. --from=2011-01-01).
+
+# Records in the Mongo Database
+
+RecordManager stores the records in the Mongo database defined in recordmanager.ini (default recman) in record collection. You can start the Mongo shell from command line using the command:
+
+    mongo recman
+
+In the shell e.g. the following command can be used to display records:
+
+    db.record.find()
