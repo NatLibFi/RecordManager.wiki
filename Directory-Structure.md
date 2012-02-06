@@ -21,4 +21,4 @@ RecordManager directory structure is comprised of the base directory and a few s
   </tr>
 </table>
 
-See [Record Drivers](wiki/Record-Drivers) for more information on how the record drivers work.
+See [Record Drivers](Record-Drivers) for more information on how the record drivers work.
