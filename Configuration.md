@@ -1,8 +1,80 @@
 # Configuration
 
-RecordManager configuration can be divided to two categories, the OAI-PMH settings and RecordManager settings.
+RecordManager configuration can be divided to two categories, the general RecordManager settings and data source 
+settings. OAI-PMH settings and RecordManager settings.
 
-## OAI-PMH Settings
+## General Settings
+
+## Data Source Settings
+
+Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. 
+
+### Common Settings
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+; institution			
+; recordXPath           xpath expression used when loading records from a file to identify a single record (e.g. //record)
+; format				Record format in RecordManager
+; oaipmhTransformation  Transformation to be applied to the OAI-PMH responses (e.g. to strip namespaces)
+; preTransformation     Transformation to be applied to files to be imported (e.g. to strip namespaces)
+; recordSplitter        Transformation used to split records in import or OAI-PMH harvest
+; normalization			XSL Transformation to be applied to each record (optional)
+; dedup                 Whether to dedup records in this set
+; solrTransformation	XSL Transformation for solr updates (required for other than marc format)
+; componentParts        How to handle component parts:
+;                         as_is                No special handling
+;                         merge_all            Merge all component parts to their host records
+;                         merge_non_articles   Merge to host record unless article (including e-journal articles)
+;                         merge_non_earticles  Merge to host record unless e-journal article
+
+  <tr>
+    <td>institution</td>
+    <td>The institution code mapped to the source. Institution code is used to identify the source during operations, and the code is also prepended to any ID's to make them unique.</td>
+  </tr>
+  <tr>
+    <td>recordXPath</td>
+    <td>An xpath expression used when loading records from a file to identify a single record (e.g. //record)</td>
+  </tr>
+  <tr>
+    <td>format</td>
+    <td>Record format in RecordManager (e.g. dc, ead, lido or marc)</td>
+  </tr>
+  <tr>
+    <td>preTransformation</td>
+    <td>Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)</td>
+  </tr>
+  <tr>
+    <td>recordSplitter</td>
+    <td>Optional transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory)</td>
+  </tr>
+  <tr>
+    <td>normalization</td>
+    <td>Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory.</td>
+  </tr>
+  <tr>
+    <td>solrTransformation</td>
+    <td>XSL Transformation to be used when converting a record for import to Solr. Must be specified if the record driver does not provide a usable toSolrArray method. Points to a properties file in transformations directory.</td>
+  </tr>
+  <tr>
+    <td>dedup</td>
+    <td>Whether this data source needs deduplication (true/false, defaults to false)</td>
+  </tr>
+  <tr>
+    <td>componentParts</td>
+    <td>How component parts, if any, are handled in the data source during load to Solr:<br>
+as_is                No special handling (default)<br>
+merge_all            Merge all component parts to their host records<br>
+merge_non_articles   Merge to host record unless article (including e-journal articles)<br>
+merge_non_earticles  Merge to host record unless e-journal article<br>
+    </td>
+  </tr>
+</table>
+
+### OAI-PMH Settings
 
 <table>
   <tr>
@@ -53,6 +125,11 @@ RecordManager configuration can be divided to two categories, the OAI-PMH settin
     <td>verbose</td>
     <td>Can be set to true in order to log more detailed output while harvesting; this may be useful for troubleshooting purposes, but it defaults to false.</td>
   </tr>
+  <tr>
+    <td>oaipmhTransformation</td>
+    <td>An XSL transformation that is applied to OAI-PMH responses before they are processed (just the name of the xsl file in the transformations directory, e.g. to strip namespaces). </td>
+  </tr>
 </table>
 
-## RecordManager Settings
+
+
