@@ -7,7 +7,7 @@ settings. OAI-PMH settings and RecordManager settings.
 
 ## Data Source Settings
 
-Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. 
+Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. All data source settings always belong to a section that identifies the data source. The section name is is used as the "source" parameter in the command line programs.
 
 ### Common Settings
 
@@ -17,8 +17,12 @@ Data Source settings are further divided into two categories. The first category
     <th>Description</th>
   </tr>
   <tr>
+    <td>idPrefix</td>
+    <td>By default the section name in datasources.ini is used as an identifier prefix for the institution. idPrefix can be used to override this e.g. in case multiple OAI-PMH sets need to be harvested from the same data source (which requires multiple uniquely named sections in datasources.ini).</td>
+  </tr>
+  <tr>
     <td>institution</td>
-    <td>The institution code mapped to the source. Institution code is used to identify the source during operations, and the code is also prepended to any ID's to make them unique.</td>
+    <td>The institution code mapped to the data source. Used e.g. to fill an organization field in the Solr index.</td>
   </tr>
   <tr>
     <td>recordXPath</td>
