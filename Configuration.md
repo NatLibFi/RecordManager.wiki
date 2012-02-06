@@ -1,6 +1,6 @@
-# Data Source Settings
+# Configuration
 
-Data source settings can be divided to two categories, the OAI-PMH settings and RecordManager settings.
+RecordManager configuration can be divided to two categories, the OAI-PMH settings and RecordManager settings.
 
 ## OAI-PMH Settings
 
