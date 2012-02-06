@@ -32,7 +32,7 @@ Parameters:
 <table>
   <tr>
     <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini)</td>
+    <td>The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined.</td>
   </tr>
   <tr>
     <td>from</td>
