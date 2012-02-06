@@ -102,19 +102,6 @@ Command to run: php manage.php --func=...
 
 ## Export
 
-export --file=... --deleted=... --from=... [...]
-
-Parameters:
-
---file              The file for records
---deleted           The file for deleted record ID's
---from              From date where to start the export
---verbose           Enable verbose output
---quiet             Quiet, no output apart from the data
---skip              Skip x records to export only a "representative" subset
---source            Export only the given source
---single            Export single record with the given id
-
 The export program can be used to export data from the RecordManager database.
 
 Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012-01-01
