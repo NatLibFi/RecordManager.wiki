@@ -9,6 +9,8 @@ General settings are in recordmanager.ini.
 
 ### Site
 
+This section contains general settings.
+
 <table>
   <tr>
     <th>Setting</th>
@@ -18,76 +20,52 @@ General settings are in recordmanager.ini.
     <td>timezone</td>
     <td>Local time zone used to convert date stamps to/from OAI-PMH providers.</td>
   </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
 </table>
 
 
 ### Mongo
 
+This section specifies how to connect to the Mongo database.
+
 <table>
   <tr>
     <th>Setting</th>
     <th>Description</th>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>url</td>
+    <td>Mongo connection string in format mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb://localhost can be used.</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
+    <td>database</td>
+    <td>Mongo database to be used</td>
   </tr>
 </table>
 
 ### Solr
 
+This section contains settings used when running the direct Solr updates from RecordManager. These settings are not needed if updatesolr function is not used. Note that RecordManager uses the JSON update method which requires a fairly recent Solr version, and in some cases that the method be enabled separately. See http://wiki.apache.org/solr/UpdateJSON for more information.
+
 <table>
   <tr>
     <th>Setting</th>
     <th>Description</th>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>update_url</td>
+    <td>The url used for the JSON update in Solr</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>max_commit_interval</td>
+    <td>Maximum number of record updates to send to Solr between commits. Note that Solr also has settings for automatic commit that may override this and cause more frequent commits. Committing changes means that the updated version of the search index is brought online, which requires some resources for warmup etc. Therefore it is recommended to keep the commit interval at a fairly high value. A commit is always done at the end of the Solr update process regardless of this setting.</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>username</td>
+    <td>User name if basic http authentication is required to connect to the Solr index for update</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>password</td>
+    <td>Password if basic http authentication is required to connect to the Solr index for update</td>
   </tr>
 </table>
 
@@ -99,20 +77,38 @@ General settings are in recordmanager.ini.
     <th>Description</th>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>log_file</td>
+    <td>File where RecordManager writes its log</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
+    <td>log_level</td>
+    <td>The level of information written to the log file. It is recommended to keep this at least at level 2, and level 3 is also safe for production use, but level 4 might cause the log file size to increase rapidly.
+      <table>
+        <tr>
+          <td>4</td>
+          <td>Debug, the most verbose level</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Info, some extra information in addition to errors and warnings</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Warning, only errors and warning messages</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Error, only errors are logged</td>
+        </tr>
+        <tr>
+          <td>0</td>
+          <td>Fatal, only fatal errors that prevent continuing the current function are logged</td>
+        </tr>
+</td>
   </tr>
   <tr>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
+    <td>error_email</td>
+    <td>An optional email address, or a comma-separated list of email addresses, where a message is sent if any fatal errors are encountered</td>
   </tr>
 </table>
 
