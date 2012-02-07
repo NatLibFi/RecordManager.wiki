@@ -104,6 +104,7 @@ This section contains settings used when running the direct Solr updates from Re
           <td>0</td>
           <td>Fatal, only fatal errors that prevent continuing the current function are logged</td>
         </tr>
+      </table>
 </td>
   </tr>
   <tr>
