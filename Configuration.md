@@ -184,6 +184,10 @@ Data Source settings are further divided into two categories. The first category
         </table>
 </td>
   </tr>
+  <tr>
+    <td>indexMergedParts</td>
+    <td>Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.</td>
+  </tr>
 </table>
 
 ### OAI-PMH Settings
