@@ -147,7 +147,7 @@ Data Source settings are further divided into two categories. The first category
   </tr>
   <tr>
     <td>recordSplitter</td>
-    <td>Optional transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory)</td>
+    <td>Optional transformation or PHP class used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See classes/EadSplitter.php for an example implementation.</td>
   </tr>
   <tr>
     <td>normalization</td>
