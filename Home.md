@@ -6,7 +6,7 @@ RecordManager provides metadata management functionality that can be useful e.g.
 * Import records from files
 * Split records using XSLT
 * Normalize records using XSLT
-* Deduplicate records using the fancy built-in algorithm
+* Deduplicate records using the [fancy built-in algorithm](wiki/Deduplication)
 * Export records to files
 * Directly update a Solr index (used e.g. with VuFind)
 
