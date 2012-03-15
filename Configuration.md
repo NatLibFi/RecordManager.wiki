@@ -69,6 +69,45 @@ This section contains settings used when running the direct Solr updates from Re
   </tr>
 </table>
 
+### OAI-PMH
+
+These settings are specific to the OAI-PMH provider. It is not a mandatory part of RecordManager, but with it RecordManager can be used as an OAI-PMH aggregator.
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>repository_name</td>
+    <td>Name of the repository displayed in the Identify response</td>
+  </tr>
+  <tr>
+    <td>base_url</td>
+    <td>Base url of the provider (e.g. http://x.y.z/oai-pmh with the default configuration)</td>
+  </tr>
+  <tr>
+    <td>admin_email</td>
+    <td>Email address displayed in the Identify response</td>
+  </tr>
+  <tr>
+    <td>result_limit</td>
+    <td>Limit of results per single response (additional results are requested with a resumptionToken)</td>
+  </tr>
+  <tr>
+    <td>format_definitions</td>
+    <td>File that contains the descriptions of the available metadata formats</td>
+  </tr>
+  <tr>
+    <td>set_definitions</td>
+    <td>File that contains the set definitions (for selective harvesting)</td>
+  </tr>
+</table>
+
+### OAI-PMH Format Mappings
+
+These settings provide mappings between format names used in OAI-PMH and format names used in RecordManager. E.g. OAI-PMH identifies Dublin Core as oai_dc, while Dublin Core in RecordManager is typically known as dc. The section contains a list of key=value pairs, where key is the OAI-PMH equivalent of value (e.g. oai_dc=dc).
+
 ### Log
 
 <table>
