@@ -1,4 +1,4 @@
-Setting up the OAI-PMH Provider
+# Setting up the OAI-PMH Provider
 
 TODO
 * configuration
