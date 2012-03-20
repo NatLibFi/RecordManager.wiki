@@ -229,7 +229,7 @@ Data Source settings are further divided into two categories. The first category
   </tr>
 </table>
 
-### OAI-PMH Settings
+### OAI-PMH Specific Settings
 
 <table>
   <tr>
@@ -286,5 +286,35 @@ Data Source settings are further divided into two categories. The first category
   </tr>
 </table>
 
+### MetaLib IRD Harvest Specific Settings
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>type</td>
+    <td>Only valid value is metalib. This tells RecordManager to harvest from X-Server instead of OAI-PMH.</td>
+  </tr>
+  <tr>
+    <td>url</td>
+    <td>MetaLib X-Server address</td>
+  </tr>
+  <tr>
+    <td>xUser</td>
+    <td>User name for X-Server login</td>
+  </tr>
+  <tr>
+    <td>xPassword</td>
+    <td>Password for X-Server login</td>
+  </tr>
+  <tr>
+    <td>query</td>
+    <td>X-Server source_locate query used to identify records to be harvested (e.g. "WIN=INSTITUTE")</td>
+  </tr>
+</table>
+
+See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/MetaLibOI/source_locate) for more information on the X-Server call used and the syntax used in query (locate_command).
 
 
