@@ -186,11 +186,11 @@ Data Source settings are further divided into two categories. The first category
   </tr>
   <tr>
     <td>recordSplitter</td>
-    <td>Optional transformation or PHP class used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See classes/EadSplitter.php for an example implementation of a PHP-based splitter or transformations/EadSplit.xsl for an example of XSL transformation.</td>
+    <td>Optional XSL transformation or PHP class used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See classes/EadSplitter.php for an example implementation of a PHP-based splitter or transformations/EadSplit.xsl for an example of XSL transformation. Specify only the .xsl or .php file name without path.</td>
   </tr>
   <tr>
     <td>normalization</td>
-    <td>Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory.</td>
+    <td>Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory (enter only the file name, no path). The properties file further defines the actual XSL transformation and any PHP-based helper functions or classes used in the transformation.</td>
   </tr>
   <tr>
     <td>solrTransformation</td>
