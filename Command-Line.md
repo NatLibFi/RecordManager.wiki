@@ -75,16 +75,29 @@ Command to run: php manage.php --func=...
           <td>updatesolr</td>
           <td>Update the Solr index with any records that don't need further processing</td>
         </tr>
+        <tr>
+          <td>dump</td>
+          <td>Display the contents of a single record</td>
+        </tr>
+        <tr>
+          <td>deletesource</td>
+          <td>Delete all records of the given data source from the database</td>
+        </tr>
+        <tr>
+          <td>deletesolr</td>
+          <td>Delete all records of the given data source from the Solr index/td>
+        </tr>
       </table>
 </td>
   </tr>
   <tr>
     <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only</td>
+    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr)</td>
   </tr>
   <tr>
     <td>all</td>
-    <td>deduplicate: run deduplication for all records regardless of whether they are marked as waiting for processing</td>
+    <td>deduplicate: run deduplication for all records regardless of whether they are marked as waiting for processing<br>
+updatesolr: Import all records regardless of last update date</td>
   </tr>
   <tr>
     <td>from</td>
@@ -92,11 +105,15 @@ Command to run: php manage.php --func=...
   </tr>
   <tr>
     <td>single</td>
-    <td>deduplicate, updatesolr: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
+    <td>deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
   </tr>
   <tr>
     <td>verbose</td>
     <td>Print verbose output (for debugging purposes)</td>
+  </tr>
+  <tr>
+    <td>nocommit</td>
+    <td>Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)</td>
   </tr>
 </table>
 
