@@ -40,6 +40,10 @@ This section specifies how to connect to the Mongo database.
     <td>database</td>
     <td>Mongo database to be used</td>
   </tr>
+  <tr>
+    <td>counts</td>
+    <td>Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
+  </tr>
 </table>
 
 ### Solr
@@ -66,6 +70,10 @@ This section contains settings used when running the direct Solr updates from Re
   <tr>
     <td>password</td>
     <td>Password if basic http authentication is required to connect to the Solr index for update</td>
+  </tr>
+  <tr>
+    <td>compressed_fields</td>
+    <td>Fields (e.g. fullrecord) that are stored in compressed (using gzdeflate) binary fields in the Solr index. Requires decompression support from apps using the index.</td>
   </tr>
 </table>
 
