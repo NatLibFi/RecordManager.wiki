@@ -329,4 +329,48 @@ Data Source settings are further divided into two categories. The first category
 
 See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/MetaLibOI/source_locate) for more information on the X-Server call used and the syntax used in query (locate_command).
 
+### SFX KB Harvest Specific Settings
 
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>type</td>
+    <td>Only valid value is sfx. This tells RecordManager to harvest SFX exports via HTTP.</td>
+  </tr>
+  <tr>
+    <td>url</td>
+    <td>HTTP address of the export directory on the SFX server</td>
+  </tr>
+  <tr>
+    <td>filePrefix</td>
+    <td>File name prefix used to distinquish the files to be processed from any other export files</td>
+  </tr>
+</table>
+
+The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. Here is a sample configuration that could be used on the SFX Server:
+
+    <Location /export>
+        Options Indexes
+        Order deny,allow
+        Deny from all
+        Allow from x.y.z    # Restrict access to the IP address of the RecordManager machine
+
+        <IfModule mod_deflate.c>
+            # set all output to be compressed
+            SetOutputFilter DEFLATE
+        </IfModule>
+    </Location>
+
+In SFX 4 the proxy Apache configuration file is, by default, /exlibris/sfx_ver/sfx4_1/proxy/conf/httpd.conf, and the above block can be added to the end of it.
+
+Now the export directory needs to be added and any SFX instances' scratch directories symlinked to it. Create the export directory under /exlibris/sfx_ver/sfx4_1/proxy/htdocs and create symlinks accordingly. Here is an example:
+
+    [nelli]~(115): cd /exlibris/sfx_ver/sfx4_1/proxy/htdocs/export
+    [nelli]export(116): ls -l
+    total 2
+    lrwxrwxrwx   1 root     root          46 Apr 17 16:11 sfxtst41 -> /exlibris/sfx_ver/sfx4_1/sfxtst41/dbs/scratch/
+    
+For more information on SFX exports, see the SFX documentation.
