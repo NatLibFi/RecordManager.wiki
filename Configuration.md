@@ -331,6 +331,8 @@ See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/M
 
 ### SFX KB Harvest Specific Settings
 
+SFX KB harvest is actually "fetch export files and import them". SFX export files are fetched according to their time stamps and processed in RecordManager.
+
 <table>
   <tr>
     <th>Setting</th>
@@ -373,4 +375,4 @@ Now the export directory needs to be added and any SFX instances' scratch direct
     total 2
     lrwxrwxrwx   1 root     root          46 Apr 17 16:11 sfxtst41 -> /exlibris/sfx_ver/sfx4_1/sfxtst41/dbs/scratch/
     
-For more information on SFX exports, see the SFX documentation.
+For more information on SFX exports, see the SFX documentation. Make sure to also delete old export files periodically, but keep the txt status file for the incremental exports to work properly.
