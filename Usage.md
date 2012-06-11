@@ -1,6 +1,8 @@
 # RecordManager Usage Examples
 
-Here are some basic instructions for using RecordManager. First of all, the general settings are entered in conf/recordmanager.ini and all data sources are defined in conf/datasources.ini. 
+Here are some basic instructions for using RecordManager. See [Command-Line Reference](Command-Line) for full documentation on the command-line programs.
+
+First of all, the general settings are entered in conf/recordmanager.ini and all data sources are defined in conf/datasources.ini. 
 
 The logging facility in RecordManager can send email alerts when fatal errors occur (configured in recordmanager.ini). This helps monitor the system when processes are run in unattended mode (e.g. from crontab).
 
