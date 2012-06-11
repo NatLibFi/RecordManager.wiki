@@ -101,7 +101,7 @@ updatesolr: Import all records regardless of last update date</td>
   </tr>
   <tr>
     <td>from</td>
-    <td>updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity)</td>
+    <td>updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). <strong>Note: record timestamps are stored in UTC time zone.</strong></td>
   </tr>
   <tr>
     <td>single</td>
