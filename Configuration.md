@@ -72,8 +72,8 @@ This section contains settings used when running the direct Solr updates from Re
     <td>Password if basic http authentication is required to connect to the Solr index for update</td>
   </tr>
   <tr>
-    <td>compressed_fields</td>
-    <td>Fields (e.g. fullrecord) that are stored in compressed (using gzdeflate) binary fields in the Solr index. Requires decompression support from apps using the index.</td>
+    <td>merge_records</td>
+    <td>If true, a merged record is created for duplicate records. This merged record is indexed alongside normal records. The merged record is marked with field merged_boolean=true and the normal records belonging to it with merged_child_boolean=true. This allows the merged child records to be excluded from search results, and replacing the merged record in result list with the appropriate original record (requires that VuFind support this, see <a href="http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php">sys/Solr.php</a> for our customization to do this).</td>
   </tr>
 </table>
 
