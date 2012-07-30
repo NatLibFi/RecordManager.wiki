@@ -1,6 +1,10 @@
 RecordManager uses a custom algorithm for deduplication. The algorithm is based on decisions. 
 Deduplication will process, one by one, all records that are marked as needing update. The deduplication process will find a single duplicate for each processed record. If a duplicate is found, it is also marked as processed. When all records are processed, their duplicates will be found incrementally.
 
+Deduplicated records are marked with the same dedup key in the Mongo database. The old method of indexing these records in Solr was to index the dedup key and use Solr's field collapsing to deduplicate the results on the fly. This had some scalability issues, so the new method is to index all the deduplicated records while also creating a merged record for searching. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to specified priority. See the _process method in http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php for our implementation of this.
+
+## Deduplication Algorithm
+
 This is the flow for finding a duplicate for a record (1st March 2012, subject to change):
 
 1. Find candidates for deduplication using ISBNs first and title keys then if no match is found with ISBN.
