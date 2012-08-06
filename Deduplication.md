@@ -16,7 +16,7 @@ This is the flow for finding a duplicate for a record (1st March 2012, subject t
 7. Continue if any series numberings match
 8. Discard if either record does not have a title
 9. Continue if levenshtein distance between the titles is less than 10%
-10. Positive match if authors match* or levenshtein between them is less than 20%
+10. Positive match if authors match (see below) or levenshtein distance between them is less than 20%
 
 ### Author matching
 
