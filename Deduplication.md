@@ -7,16 +7,34 @@ Deduplicated records are marked with the same dedup key in the Mongo database. T
 
 This is the flow for finding a duplicate for a record (1st March 2012, subject to change):
 
-1. Find candidates for deduplication using ISBNs first and title keys then if no match is found with ISBN.
+1. Find candidates for deduplication using ISBNs first and title keys (see below) then if no match is found with ISBN.
 2. Discard if record is from the same source
 3. Positive match if a matching ISBN is found
 4. Discard if formats don't match
 5. Discard if publication years don't match
 6. Continue if any series ISSN's match
 7. Continue if any series numberings match
-8. Discard if either record does not have a title
+8. Discard if the normalized title for either record is empty
 9. Continue if levenshtein distance between the titles is less than 10%
 10. Positive match if authors match (see below) or levenshtein distance between them is less than 20%
+
+### String Normalization
+
+The built-in normalization algorithm works best for Finnish material. The following modifications are made to the string to be normalized:
+
+1. Convert accented, diacritical etc. characters to the base character, except ö, ä and å
+2. Remove whitespace and all punctuation
+3. Convert string to lower case
+
+### Title Keys
+
+Keys for title-based search for deduplication candidates are created as follows:
+
+1. Split title to words
+2. Take a word starting from the beginning
+3. If the word is at least 4 characters long, count it as a word
+4. Repeat until there are three words or the resulting string exceeds 25 characters
+5. Normalize the string
 
 ### Author matching
 
