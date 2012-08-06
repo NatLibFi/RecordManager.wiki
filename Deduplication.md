@@ -18,9 +18,13 @@ This is the flow for finding a duplicate for a record (1st March 2012, subject t
 9. Continue if levenshtein distance between the titles is less than 10%
 10. Positive match if authors match* or levenshtein between them is less than 20%
 
-Author matching:
+### Author matching
 
 1. Positive match if authors match exactly
 2. Discard if either author length is less than 6 characters
 3. Positive match if authors match for the length of shorter one
 4. Positive match if first words match and at least an initial letter matches
+
+## Component Parts
+
+Any separately catalogued component parts (e.g. songs belonging to a CD or articles belonging to a journal) are only marked duplicates if their host records are duplicates and ALL component parts in both host records match.
