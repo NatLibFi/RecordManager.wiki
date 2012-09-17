@@ -1,7 +1,6 @@
 # Configuration
 
-RecordManager configuration can be divided to two categories, the general RecordManager settings and data source 
-settings. OAI-PMH settings and RecordManager settings. The default distribution contains sample configuration files in the conf directory. They need to be copied from datasources.ini.sample to datasources.ini and recordmanager.ini.sample to recordmanager.ini.
+RecordManager configuration can be divided to two categories, the general RecordManager settings and data source settings. The default distribution contains sample configuration files in the conf directory. They need to be copied from datasources.ini.sample to datasources.ini and recordmanager.ini.sample to recordmanager.ini.
 
 ## General Settings
 
