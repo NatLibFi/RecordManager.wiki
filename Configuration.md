@@ -44,6 +44,10 @@ This section specifies how to connect to the Mongo database.
     <td>counts</td>
     <td>Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
   </tr>
+  <tr>
+    <td>compressed_records</td>
+    <td>Whether to compress record metadata when it is stored in Mongo. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default.</td>
+  </tr>
 </table>
 
 ### Solr
