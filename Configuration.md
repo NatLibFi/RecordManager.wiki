@@ -78,6 +78,10 @@ This section contains settings used when running the direct Solr updates from Re
     <td>merge_records</td>
     <td>If true, a merged record is created for duplicate records. This merged record is indexed alongside normal records. The merged record is marked with field merged_boolean=true and the normal records belonging to it with merged_child_boolean=true. This allows the merged child records to be excluded from search results, and replacing the merged record in result list with the appropriate original record (requires that VuFind support this, see <a href="http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php">sys/Solr.php</a> for our customization to do this).</td>
   </tr>
+  <tr>
+    <td>background_update</td>
+    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default.</td>
+  </tr>
 </table>
 
 ### OAI-PMH
