@@ -80,7 +80,7 @@ This section contains settings used when running the direct Solr updates from Re
   </tr>
   <tr>
     <td>background_update</td>
-    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default.</td>
+    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default. Requires the pcntl extension in PHP.</td>
   </tr>
 </table>
 
