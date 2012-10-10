@@ -248,7 +248,17 @@ Data Source settings are further divided into two categories. The first category
   </tr>
   <tr>
     <td>{field}_mapping</td>
-    <td>A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. The mapping file is a simple .ini-style file where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.</td>
+    <td>A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. The mapping file is a simple .ini-style file where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.<br>
+    There are a couple of special mapping strings that can be used to provide default values:<br>
+    <pre>
+; A default value of xyz is used if none of the other strings match
+##default = xyz
+; A default for singlevalued field where no original value exists
+##empty = xyz
+; A default for multivalued field where no original value exists
+##emptyarray = xyz
+</pre>
+</td>
 </table>
 
 ### OAI-PMH Specific Settings
