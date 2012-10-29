@@ -1,5 +1,7 @@
 # Command Line Reference
 
+All the command line programs should report their activities and end with a summary. If a program ends abruptly without an error or success message, see the PHP error log for any errors, or try to run the program with the --verbose parameter to see more verbose output on its activity.
+
 ## Import
 
 The import program can be used to import files containing metadata records into the RecordManager database.
