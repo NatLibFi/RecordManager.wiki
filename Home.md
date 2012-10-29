@@ -4,8 +4,8 @@ RecordManager provides metadata management functionality that can be useful e.g.
 
 * Harvest records using OAI-PMH protocol
 * Import records from files
-* Split records using XSLT
-* Normalize records using XSLT
+* Split records using PHP classes or XSLT
+* Normalize records using PHP classes or XSLT
 * Deduplicate records using the [fancy built-in algorithm](wiki/Deduplication)
 * Export records to files
 * Directly update a Solr index (used e.g. with VuFind)
@@ -19,6 +19,18 @@ The basic idea is that metadata can be harvested from multiple data sources and 
 
 See the accompanying INSTALL file for short installation instructions.
 
+# Getting Records into RecordManager
+
+There are currently four different ways to get records into RecordManager's Mongo database:
+
+1. OAI-PMH harvesting
+2. Direct file load
+3. [MetaLib IRD harvesting](Harvesting-MetaLib-IRDs)
+4. SFX export harvesting
+
+The normal ways to get data in are OAI-PMH and loading files. The [configuration page](Configuration) explains all the related settings, and there are also multiple sample configurations in conf/datasources.ini.sample.
+
+OAI-PMH is driven via the harvest.php script and file loads are done using the import.php script. See the [Usage](Usage) page for examples and more information on the tools.  
 # Configuration
 
 See the [Configuration](wiki/Configuration) wiki page for information on the settings. 
