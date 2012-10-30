@@ -1,6 +1,41 @@
-# RecordManager Usage Examples
+# RecordManager Usage
 
 Here are some basic instructions for using RecordManager. See [Command-Line Reference](Command-Line) for full documentation on the command-line programs.
+
+## General Workflow
+
+The general workflow is:
+
+1. Get data into RecordManager's Mongo database
+
+        php import.php --source=xyz --file=xyz
+or
+    
+        php harvest.php --source=xyz
+
+2. Deduplicate (Required only if deduplication is used -- N.B. For any data source where dedup=true, deduplication must be run before the records are eligible for loading into Solr. Otherwise they are ignored in Solr update until deduplication is completed.)
+
+        php manage.php --func=deduplicate
+    
+3. Load records into Solr
+
+        php manage.php --func=updatesolr
+
+It is also possible to test updating Solr with a single record to see what's going in:
+
+    php manage.php --func=updatesolr --single=source.recordid --verbose --nocommit
+    
+Verbose flag makes RecordManager display much more information on the screen, and nocommit avoids the final commit so that the script ends quickly, but the record may not be immediately visible in Solr.
+
+It is also possible to renormalize a record or a data source if there was a problem with the normalization rules:
+
+    php manage.php --func=renormalize --source=xyz --verbose
+
+or
+
+    php manage.php --func=renormalize --single=source.recordid --verbose
+
+## Example
 
 First of all, the general settings are entered in conf/recordmanager.ini and all data sources are defined in conf/datasources.ini. 
 
@@ -57,7 +92,7 @@ When all is done, let's update the Solr index with any new, changed or deleted r
 
 By default, RecordManager tracks last Solr update date and only processes new changes. --from parameter can be used to force processing from a given date (e.g. --from=2011-01-01). --all parameter instructs RecordManager to disregard the dates completely and load all records.
 
-# Records in the Mongo Database
+## Records in the Mongo Database
 
 RecordManager stores the records in the Mongo database defined in recordmanager.ini (default recman) in record collection. Records from different sources are distinquished using the source prefix in their ID's (_id in Mongo) and source_id field.
 
