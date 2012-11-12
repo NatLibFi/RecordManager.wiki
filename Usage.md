@@ -35,13 +35,17 @@ or
 
     php manage.php --func=renormalize --single=source.recordid --verbose
 
-## Example
+## Examples
 
 First of all, the general settings are entered in conf/recordmanager.ini and all data sources are defined in conf/datasources.ini. 
 
 The logging facility in RecordManager can send email alerts when fatal errors occur (configured in recordmanager.ini). This helps monitor the system when processes are run in unattended mode (e.g. from crontab).
 
 See [Configuration](Configuration) for more information on the configuration files.
+
+Please note that RecordManager's **record classes don't currently handle namespaces** properly, so take care to get rid of them during the import or harvesting process.
+
+### MARC via OAI-PMH
 
 Here is a sample configuration for an OAI-PMH repository providing records in MARC format:
 
@@ -59,6 +63,8 @@ The harvesting can be started with the harvest command (if the source parameter 
 
      php harvest.php --source=sampleinstitution
 
+### DC via OAI-PMH
+
 Here is another sample for harvesting dublin core records that require some normalization:
 
     [samplesource_subset]
@@ -74,17 +80,40 @@ Here is another sample for harvesting dublin core records that require some norm
 
 In this case oaipmhTransformation points to an XSL transformation that is done for the OAI-PMH responses before any further processing. normalization points to a normalization transformation configuration file. Everything related to transformations resides in transformations directory. idPrefix can be used if there are multiple data source definitions for the actual data source (i.e. need to harvest a couple of different OAI-PMH sets from a single database).
 
-When harvesting is done, deduplication can be run:
+### DC from a File
+
+Here is yet another sample for importing from files dublin core records that require some normalization:
+
+    [samplesource_subset]
+    institution = MyInst
+    url = http://oai-phm-provider/base-path
+    metadataPrefix = oai_dc
+    set = oai-pmh-set
+    preTransformation = strip_namespaces.xsl 
+    normalization = helmet.properties 
+    format = dc
+    dedup = true
+    idPrefix = samplesource
+
+In this case preTransformation points to an XSL transformation that is done for the file to be imported before any further processing. 
+
+### Deduplication
+
+When harvesting or importing is done, deduplication can be run:
 
     php manage.php --func=deduplicate
 
 Deduplication will go through all data sources with dedup=true in their settings and create deduplication keys for the records. Deduplication keys can be used to e.g. group the records during search, or a custom export routine that combines the records could be created.
+
+### Renormalization
 
 If normalization rules are changed, normalization can be re-executed without harvesting records anew:
 
     php manage.php --func=renormalize --source=datasource
 
 Note that if deduplication is enabled for the data source, deduplication must be run after renormalization before the records will be sent to the Solr index in updatesolr function. 
+
+### Updating Solr
 
 When all is done, let's update the Solr index with any new, changed or deleted records:
 
