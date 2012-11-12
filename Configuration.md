@@ -196,6 +196,10 @@ Data Source settings are further divided into two categories. The first category
     <td>An xpath expression used when loading records from a file to identify a single record (e.g. //record)</td>
   </tr>
   <tr>
+    <td>oaiIDXPath</td>
+    <td>An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. ../../header/identifier).</td>
+  </tr>
+  <tr>
     <td>format</td>
     <td>Record format in RecordManager (e.g. dc, ead, lido or marc)</td>
   </tr>
