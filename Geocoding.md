@@ -1,5 +1,7 @@
 # Geocoding
 
+(work in progress)
+
 RecordManager can enrich records with coordinates during Solr indexing. For the enrichment to work, Mongo collection "location" must be populated. RecordManager will search for "place" in the collection and take its "lat" and "long" fields.
 
 Geocoding is enabled with setting geocoding=true in recordmanager.ini. 
