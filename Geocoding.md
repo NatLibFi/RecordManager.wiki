@@ -1,10 +1,8 @@
-# Geolocation 
-
-(Work in Progress, not yet available)
+# Geocoding
 
 RecordManager can enrich records with coordinates during Solr indexing. For the enrichment to work, Mongo collection "location" must be populated. RecordManager will search for "place" in the collection and take its "lat" and "long" fields.
 
-Geolocation is enabled with setting geolocation=true in recordmanager.ini. 
+Geocoding is enabled with setting geocoding=true in recordmanager.ini. 
 
 ## Populate the Collection
 
@@ -27,7 +25,7 @@ RecordManager doesn't come with tools to populate the location collection, but h
 2. Extract the file and process its contents into a csv file ready for mongoimport:
 
        echo "place,importance,lat,long" > coord.txt
-       tail -n+2 NationalFile_yyyymmdd.txt | awk -F "|" '{ print $2",,"$10","$11 }' >> coord.txt
+       tail -n+2 NationalFile_yyyymmdd.txt | awk -F "|" '{ if ($3 == "Populated Place") print $2",0,"$10","$11; else print $2",,"$10","$11 }' >> coord.txt
 3. Import the file to Mongo:
 
        mongoimport --db recman --collection location --type csv --headerline --file coord.txt
