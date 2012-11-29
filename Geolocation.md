@@ -1,4 +1,6 @@
-# Geolocation (Work in Progress, not yet available)
+# Geolocation 
+
+(Work in Progress, not yet available)
 
 RecordManager can enrich records with coordinates during Solr indexing. For the enrichment to work, Mongo collection "location" must be populated. RecordManager will search for "place" in the collection and take its "lat" and "long" fields.
 
