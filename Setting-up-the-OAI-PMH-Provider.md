@@ -1,7 +1,7 @@
 Setup of the OAI-PMH provider in RecordManager consists of two parts, OAI-PMH provider configuration in RecordManager and Apache configuration. Provider configuration includes basic repository information, format mappings, set configuration etc. See [Configuration](Configuration) for information on the basic configuration.
 
 1. Check OAI-PMH and OAI-PMH Format Mappings sections in recordmanager.ini
-2. Copy oai-pmh-formats.ini.sample to oai-pmh-formats.ini and modify if formats need to be added or removed. oai-pmh-formats.ini describes the formats available via OAI-PMH. The section name equals the format identifier (metadata prefix) in OAI-PMH, and format setting maps it to RecordManager's internal format.
+2. Copy oai-pmh-formats.ini.sample to oai-pmh-formats.ini and modify if formats need to be added or removed. oai-pmh-formats.ini describes the formats available via OAI-PMH. The section name equals the format identifier (metadata prefix) in OAI-PMH, and format setting maps it to RecordManager's internal format. E.g. OAI-PMH identifies Dublin Core as oai_dc, while Dublin Core in RecordManager is typically known as dc.
 3. Copy oai-pmh-sets.ini.sample to oai-pmh-sets.ini and modify the set configuration if sets are needed. Currently it is only possible to to do full field matches.
 4. Modify datasources.ini and add any transformations to the data sources. As OAI-PMH requires that records are available in Dublin Core, the minimum should be something like:
 
