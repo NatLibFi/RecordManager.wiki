@@ -119,10 +119,6 @@ These settings are specific to the OAI-PMH provider. It is not a mandatory part 
   </tr>
 </table>
 
-### OAI-PMH Format Mappings
-
-These settings provide mappings between format names used in OAI-PMH and format names used in RecordManager. E.g. OAI-PMH identifies Dublin Core as oai_dc, while Dublin Core in RecordManager is typically known as dc. The section contains a list of key=value pairs, where key is the OAI-PMH equivalent of value (e.g. oai_dc=dc).
-
 ### Record Classes
 
 These settings provide mappings between formats and the record classes used to process them. By default the class used is FormatRecord where Format is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc=MyOwnMarcRecord). An example of creating a custom record class that can override or add functionality to the original one can be found in classes/NdlEadRecord.php.
