@@ -404,7 +404,7 @@ Here is a sample configuration for an SFX Export Profile:
     
     Specify export file prefix: Finna
     
-    Specify base-URL (856 $u): (use default)
+    Specify base-URL (856 $u): (sfx base address)
     and link text (856 $y): SFX
     
     [X] Add categories to the export file
