@@ -380,3 +380,32 @@ Now the export directory needs to be added and any SFX instances' scratch direct
     lrwxrwxrwx   1 root     root          46 Apr 17 16:11 sfxtst41 -> /exlibris/sfx_ver/sfx4_1/sfxtst41/dbs/scratch/
     
 For more information on SFX exports, see the SFX documentation. Make sure to also delete old export files periodically, but keep the txt status file for the incremental exports to work properly.
+
+Here is a sample configuration for an SFX Export Profile:
+
+    Profile Name: 
+    Finna
+    
+    Profile Description: 
+    something
+    
+    Select Output format: 
+    XML
+    
+    Export which object types: 
+    [X] Serials [X] Monographs
+    
+    Export active portfolios with the following services:
+    [X] getFullTxt
+    
+    Export from ALL targets.
+    
+    [X] Compare with previous export file (selected at time of export)
+    
+    Specify export file prefix: Finna
+    
+    Specify base-URL (856 $u): (use default)
+    and link text (856 $y): SFX
+    
+    [X] Add categories to the export file
+    [X] Include author information 
