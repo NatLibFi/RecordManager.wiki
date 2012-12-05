@@ -259,6 +259,35 @@ Data Source settings are further divided into two categories. The first category
 ##emptyarray = xyz
 </pre>
 </td>
+  </tr>
+  <tr>
+    <td>institutionInBuilding</td>
+    <td>How institution is converted to building field:
+        <table>
+          <tr>
+            <td>default</td>
+            <td>Use institution setting from datasources.ini</td>
+          </tr>
+          <tr>
+            <td>"none"</td>
+            <td>No mapping. Note that due to PHP ini file handling, the quotes are required</td>
+          </tr>
+          <tr>
+            <td>driver</td>
+            <td>Use whatever the record driver provided in institution field</td>
+          </tr>
+          <tr>
+            <td>source</td>
+            <td>Use source id</td>
+          </tr>
+          <tr>
+            <td>institution/source</td>
+            <td>Use institution and source id separated with a slash</td>
+          </tr>
+        </table>
+</td>
+  </tr>
+
 </table>
 
 ### OAI-PMH Specific Settings
