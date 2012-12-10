@@ -430,6 +430,7 @@ Here is a sample configuration for an SFX Export Profile:
     Export from ALL targets.
     
     [X] Compare with previous export file (selected at time of export)
+      [X] Exclude objects that were not changed
     
     Specify export file prefix: Finna
     
