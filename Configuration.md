@@ -83,7 +83,7 @@ This section contains settings used when running the direct Solr updates from Re
     <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default. Requires the pcntl extension in PHP.</td>
   </tr>
   <tr>
-    <td>unicode_normalization_form/td>
+    <td>unicode_normalization_form</td>
     <td>Unicode normalization form to use. Valid values: NFC, NFD, NFKC and NFKD. See e.g. [http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization](http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization) for more information.</td>
   </tr>
 </table>
