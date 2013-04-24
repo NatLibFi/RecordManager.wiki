@@ -2,41 +2,35 @@
 
 (work in progress)
 
-RecordManager can enrich records with coordinates during Solr indexing. For the enrichment to work, Mongo collection "location" must be populated. RecordManager will search for "place" in the collection and take its "lat" and "long" fields.
+RecordManager can enrich records with coordinates (points and polygons) during Solr indexing. For the enrichment to work, Mongo collection "location" must be populated. RecordManager will search for "place", taken from geographic_facet Solr field, in the collection and take its "location" field, which must be in [WKT](http://en.wikipedia.org/wiki/Well-known_text) format.
 
-Geocoding is enabled with setting geocoding=field_name in recordmanager.ini. Field name must correspond to an index field of type solr.SpatialRecursivePrefixTreeFieldType. See [Solr Wiki](http://wiki.apache.org/solr/SolrAdaptersForLuceneSpatial4) for more information.
+Geocoding is enabled with the settings in Geocoding section recordmanager.ini. solr_field must correspond to an index field of type solr.SpatialRecursivePrefixTreeFieldType. See [Solr Wiki](http://wiki.apache.org/solr/SolrAdaptersForLuceneSpatial4) for more information.
 
 ## Populate the Collection
 
-RecordManager doesn't come with tools to populate the location collection, but here are quick instructions on how to import NGIA GNS country files for international data and USGS BGS names files for U.S. data.
+RecordManager comes with a tool to populate the location collection using OpenStreetMap Nominatim service. See http://wiki.openstreetmap.org/wiki/Nominatim_usage_policy first if you use OpenStreetMap's Nominatim service.
 
-### NGIA
+First you need to make a list of the locations, or the most important ones. This can be accomplished in many ways, but one is to use the field count function available in RecordManager:
 
-1. Download the relevant country files or the entire country files dataset from [http://earth-info.nga.mil/](http://earth-info.nga.mil/gns/html/namefiles.htm)
-2. Extract the file and process its contents into a csv file ready for mongoimport:
+`php manage.php --func=count --field=geographic_facet` > geonames.txt
 
-        echo "place,importance,lat,long" > coord.txt
-        tail -n+2 geonames_dd_dms_date_yyymmdd.txt | awk -F "\t" '{ print $23","$12","$4","$5 }' >> coord.txt
+The resulting file contains all the values of geographic_facet and their count in descending order. This allows you to cut the file at some point to exclude e.g. values that have been used only once (typically mistakes). Then get rid of the counts and non-unique lines:
 
-3. Import the file to Mongo:
+`perl -pi -e 's/:.*//' geonames.txt`
 
-        mongoimport --db recman --collection location --type csv --headerline --file coord.txt
-        
-### USGS
+`sort -fu geonames.txt > geonames_sorted.txt`
 
-1. Download the names file from [http://geonames.usgs.gov/](http://geonames.usgs.gov/domestic/download_data.htm)
-2. Extract the file and process its contents into a csv file ready for mongoimport:
+Now you have a file that can be used as input for the population process:
 
-        echo "place,importance,lat,long" > coord.txt
-        tail -n+2 NationalFile_yyyymmdd.txt | awk -F "|" '{ if ($3 == "Populated Place") print $2",0,"$10","$11; else print $2",,"$10","$11 }' >> coord.txt
+`php manage.php --func=updategeocoding --file=geonames_sorted.txt`
 
-3. Import the file to Mongo:
+### Polygon simplification
 
-        mongoimport --db recman --collection location --type csv --headerline --file coord.txt
-       
+To enable polygon simplification, the GEOS library needs to be installed. See https://github.com/phayes/geoPHP/wiki/GEOS for installation instructions. Make sure that you install the PHP extension (configure with --enable-php). 
+   
 ## Create Lookup Index
 
-For quick lookup, an index must created for the location collection. Execute this command in mongo shell:
+For quick lookup, an index must created for the location collection especially if the collection is large. Execute this command in mongo shell:
 
     db.location.ensureIndex({place: 1});
     
