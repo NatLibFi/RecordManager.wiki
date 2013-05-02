@@ -28,6 +28,12 @@ Now you have a file that can be used as input for the population process:
 
 To enable polygon simplification, the GEOS library needs to be installed. See https://github.com/phayes/geoPHP/wiki/GEOS for installation instructions. Make sure that you install the PHP extension (configure with --enable-php). 
    
+If you change the simplification parameters, you need to resimplify the stored locations:
+
+`php manage.php --func=resimplifygeocoding`
+
+Since the original polygons are also stored in location collection, this is faster than using the updategeocoding function.
+
 ## Create Lookup Index
 
 For quick lookup, an index must created for the location collection especially if the collection is large. Execute this command in mongo shell:
