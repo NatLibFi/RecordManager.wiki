@@ -127,6 +127,53 @@ These settings are specific to the OAI-PMH provider. It is not a mandatory part 
 
 These settings provide mappings between formats and the record classes used to process them. By default the class used is FormatRecord where Format is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc=MyOwnMarcRecord). An example of creating a custom record class that can override or add functionality to the original one can be found in classes/NdlEadRecord.php.
 
+### Geocoding
+
+These settings control how geocoding is done. See [Geocoding](Geocoding) for more information on how geocoding works.
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>geocoder</td>
+    <td>The geocoder to use. Only NominatimGeocoder is provided out of box.</td>
+  </tr>
+  <tr>
+    <td>delay</td>
+    <td>Delay in milliseconds between requests when using NominatimGeocoder. Set to at least 1000 when using OpenStreetMap's servers.</td>
+  </tr>
+  <tr>
+    <td>url</td>
+    <td>Address of Nominatim server</td>
+  </tr>
+  <tr>
+    <td>email</td>
+    <td>Your email address. Mandatory when using OpenStreetMap's servers.</td>
+  </tr>
+  <tr>
+    <td>preferred_area</td>
+    <td>Rectangle defining the preferred area for matches (can be copied from http://nominatim.openstreetmap.org/)</td>
+  </tr>
+  <tr>
+    <td>simplification_tolerance</td>
+    <td>Tolerance initially used for simplification if polygon has more than simplification_max_length elements. 0 is no-op, 0.001 is a good starting point and higher fractions result in polygons with less elements. See e.g. http://gis.stackexchange.com/questions/11910/meaning-of-simplifys-tolerance-parameter for more information.</td>
+  </tr>
+  <tr>
+    <td>simplification_max_length</td>
+    <td>Maximum number of elements in a polygon. If exceeded, the polygon is simplified using simplification_tolerance. If still exceeded, simplification_tolerance is doubled until the number of elements is low enough or 100 tried are exceeded.</td>
+  </tr>
+  <tr>
+    <td>solr_field</td>
+    <td>Solr field where polygon data is stored. Must use the SpatialRecursivePrefixTreeFieldType field type</td>
+  </tr>
+  <tr>
+    <td>important_threshold</td>
+    <td>Threshold governing whether a location is considered important. If such a location is found, locations with lower importance are ignored. Default is 0.9.</td>
+  </tr>
+</table>  
+
 ### Log
 
 <table>
