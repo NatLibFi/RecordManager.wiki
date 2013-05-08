@@ -34,7 +34,7 @@ Parameters:
 <table>
   <tr>
     <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined</td>
+    <td>The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined. You can also enter multiple sources by separating them with a comma.</td>
   </tr>
   <tr>
     <td>from</td>
@@ -87,7 +87,23 @@ Command to run: php manage.php --func=...
         </tr>
         <tr>
           <td>deletesolr</td>
-          <td>Delete all records of the given data source from the Solr index/td>
+          <td>Delete all records of the given data source from the Solr index</td>
+        </tr>
+        <tr>
+          <td>optimizesolr</td>
+          <td>Optimize the Solr index. Do not use unless you know what you're doing (see http://wiki.apache.org/solr/UpdateXmlMessages#A.22commit.22_and_.22optimize.22).</td>
+        </tr>
+        <tr>
+          <td>count</td>
+          <td>Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter.</td>
+        </tr>
+        <tr>
+          <td>updategeocoding</td>
+          <td>Update the geocoding table according to locations listed in a file specified by the --file parameter). See [Geocoding](Geocoding) for more information.</td>
+        </tr>
+        <tr>
+          <td>resimplifygeocoding</td>
+          <td>Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.</td>
         </tr>
       </table>
 </td>
@@ -116,6 +132,14 @@ updatesolr: Import all records regardless of last update date</td>
   <tr>
     <td>nocommit</td>
     <td>Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)</td>
+  </tr>
+  <tr>
+    <td>field</td>
+    <td>count: Field to analyze with the count function</td>
+  </tr>
+  <tr>
+    <td>file</td>
+    <td>updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)</td>
   </tr>
 </table>
 
