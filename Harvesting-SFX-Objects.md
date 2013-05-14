@@ -68,4 +68,4 @@ Here is a sample script from the National Library of Finland called from crontab
       set comparefile="tmp_${prefix}_empty"
     endif
 
-    `${SFXCTRL_HOME}/admin/kbtools/export.pl --mode=profile --profile=${profile} --compare=${comparefile}`
+    ${SFXCTRL_HOME}/admin/kbtools/export.pl --mode=profile --profile=${profile} --compare=${comparefile}
