@@ -47,10 +47,25 @@ Here is a sample configuration for an SFX Export Profile:
     [X] Compare with previous export file (selected at time of export)
       [X] Exclude objects that were not changed
     
-    Specify export file prefix: Finna
+    Specify export file prefix: finna
     
     Specify base-URL (856 $u): (sfx base address)
     and link text (856 $y): SFX
     
     [X] Add categories to the export file
-    [X] Include author information 
+    [X] Include author information
+
+Here is a sample script from the National Library of Finland called from crontab to run the export daily:
+
+    #!/bin/tcsh
+
+    set prefix=finna
+    set profile=Finna
+
+    set comparefile=`ls -1r ${SFXCTRL_SCRATCH}/e_collection_update | grep "^${prefix}" | head -1`
+    if ("${comparefile}" == "") then
+      touch "${SFXCTRL_SCRATCH}/e_collection_update/tmp_${prefix}_empty"
+      set comparefile="tmp_${prefix}_empty"
+    endif
+
+    `${SFXCTRL_HOME}/admin/kbtools/export.pl --mode=profile --profile=${profile} --compare=${comparefile}`
