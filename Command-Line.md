@@ -181,7 +181,11 @@ Command to run: php export.php --file=filename
   <tr>
     <td>xpath</td>
     <td>Export only records matching an XPath expression to e.g. dump records containing a specific field. E.g. to find MARC records that have a 740 field:<br> 
-php export.php --file=- --source=kyyti --xpath=//datafield[@tag='740']</td>
+php export.php --file=- --source=kyyti --xpath=//datafield[@tag='740']<br>
+<br>
+Match the field contents:<br>
+php export.php --file=- --source=kyyti --xpath="//datafield[@tag='740']/subfield[@code='a' and text()='In the land of the crane']"
+    </td>
   </tr>
   <tr>
     <td>verbose</td>
