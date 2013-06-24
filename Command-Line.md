@@ -172,7 +172,12 @@ Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012
   </tr>
   <tr>
     <td>single</td>
-    <td>Export only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
+    <td>Export only a single record. Useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
+  </tr>
+  <tr>
+    <td>xpath</td>
+    <td>Export only records matching an XPath expression to e.g. dump records containing a specific field. E.g. to find MARC records that have a 740 field:<br> 
+php export.php --file=- --deleted=del --source=kyyti --from=1980-01-01 --xpath=//datafield[@tag='740']</td>
   </tr>
   <tr>
     <td>verbose</td>
