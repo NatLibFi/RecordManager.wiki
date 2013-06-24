@@ -110,7 +110,7 @@ Command to run: php manage.php --func=...
   </tr>
   <tr>
     <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr)</td>
+    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.</td>
   </tr>
   <tr>
     <td>all</td>
@@ -147,7 +147,7 @@ updatesolr: Import all records regardless of last update date</td>
 
 The export program can be used to export data from the RecordManager database.
 
-Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012-01-01
+Command to run: php export.php --file=filename 
 
 <table>
   <tr>
@@ -156,7 +156,7 @@ Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012
   </tr>
   <tr>
     <td>deleted</td>
-    <td>File where ID's of any deleted records are written (one per line)</td>
+    <td>File where IDs of any deleted records are written (one per line)</td>
   </tr>
   <tr>
     <td>from</td>
@@ -171,13 +171,17 @@ Command to run: php export.php --file=filename --deleted=deleted_ids --from=2012
     <td>Skip can be used to jump over x records per a single exported record to create a subset of records from the data source.</td>
   </tr>
   <tr>
+    <td>source</td>
+    <td>A data source id (section name or idPrefix in datasources.ini) that can be specified to export only a single data source</td>
+  </tr>
+  <tr>
     <td>single</td>
     <td>Export only a single record. Useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
   </tr>
   <tr>
     <td>xpath</td>
     <td>Export only records matching an XPath expression to e.g. dump records containing a specific field. E.g. to find MARC records that have a 740 field:<br> 
-php export.php --file=- --deleted=del --source=kyyti --from=1980-01-01 --xpath=//datafield[@tag='740']</td>
+php export.php --file=- --source=kyyti --xpath=//datafield[@tag='740']</td>
   </tr>
   <tr>
     <td>verbose</td>
