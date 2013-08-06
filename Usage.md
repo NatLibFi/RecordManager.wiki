@@ -119,7 +119,7 @@ When all is done, let's update the Solr index with any new, changed or deleted r
 
     php manage.php --func=updatesolr
 
-By default, RecordManager tracks last Solr update date and only processes new changes. --from parameter can be used to force processing from a given date (e.g. --from=2011-01-01). --all parameter instructs RecordManager to disregard the dates completely and load all records.
+By default, RecordManager tracks last Solr update date and only processes new changes. `--from` parameter can be used to force processing from a given date (e.g. `--from=2011-01-01`). `--all` parameter instructs RecordManager to disregard the dates completely and load all records.
 
 ## Records in the Mongo Database
 
