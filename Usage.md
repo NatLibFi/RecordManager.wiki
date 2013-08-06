@@ -25,7 +25,7 @@ It is also possible to test updating Solr with a single record to see what's goi
 
     php manage.php --func=updatesolr --single=source.recordid --verbose --nocommit
     
-Verbose flag makes RecordManager display much more information on the screen, and nocommit avoids the final commit so that the script ends quickly, but the record may not be immediately visible in Solr.
+Use a value of the "_id" field in MongoDB for "source.recordid". Verbose flag makes RecordManager display much more information on the screen, and nocommit avoids the final commit so that the script ends quickly, but the record may not be immediately visible in Solr.
 
 It is also possible to renormalize a record or a data source if there was a problem with the normalization rules:
 
