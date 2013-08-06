@@ -123,7 +123,7 @@ By default, RecordManager tracks last Solr update date and only processes new ch
 
 ## Records in the Mongo Database
 
-RecordManager stores the records in the Mongo database defined in recordmanager.ini (default recman) in record collection. Records from different sources are distinquished using the source prefix in their ID's (_id in Mongo) and source_id field.
+RecordManager stores the records in the Mongo database defined in recordmanager.ini (default recman) in record collection. Records from different sources are distinguished using the source prefix in their ID's (_id in Mongo) and source_id field.
 
 You can start the Mongo shell from command line using the command:
 
