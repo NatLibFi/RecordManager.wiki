@@ -1,12 +1,12 @@
 # Command Line Reference
 
-All the command line programs should report their activities and end with a summary. If a program ends abruptly without an error or success message, see the PHP error log for any errors, or try to run the program with the --verbose parameter to see more verbose output on its activity.
+All the command line programs should report their activities and end with a summary. If a program ends abruptly without an error or success message, see the PHP error log for any errors, or try to run the program with the `--verbose` parameter to see more verbose output on its activity.
 
 ## Import
 
 The import program can be used to import files containing metadata records into the RecordManager database.
 
-Command to run: php import.php --file=filename --source=xyz ...
+Command to run: `php import.php --file=filename --source=xyz ...`
 
 Parameters:
 <table>
@@ -28,7 +28,7 @@ Parameters:
 
 The harvest program can be used to run harvesting from OAI-PMH data sources.
 
-Command to run: php harvest.php --source=xyz ...
+Command to run: `php harvest.php --source=xyz ...`
 
 Parameters:
 <table>
@@ -58,7 +58,7 @@ Parameters:
 
 The management program can be used to run renormalization, deduplication and Solr update process.
 
-Command to run: php manage.php --func=...
+Command to run: `php manage.php --func=...`
 
 <table>
   <tr>
@@ -147,7 +147,7 @@ updatesolr: Import all records regardless of last update date</td>
 
 The export program can be used to export data from the RecordManager database.
 
-Command to run: php export.php --file=filename 
+Command to run: `php export.php --file=filename`
 
 <table>
   <tr>
