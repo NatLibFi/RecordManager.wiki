@@ -33,7 +33,7 @@ This section specifies how to connect to the Mongo database.
   </tr>
   <tr>
     <td>url</td>
-    <td>Mongo connection string in format mongodb:///tmp/mongodb-27017.sock (preferred) or mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb:///tmp/mongodb-27017.sock can be used. **Using unix sockets provides a significant performance advantage over TCP/IP.**</td>
+    <td>Mongo connection string in format mongodb:///tmp/mongodb-27017.sock (preferred) or mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb:///tmp/mongodb-27017.sock can be used. <strong>Using unix sockets provides a significant performance advantage over TCP/IP.</strong></td>
   </tr>
   <tr>
     <td>database</td>
