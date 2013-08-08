@@ -45,7 +45,7 @@ This section specifies how to connect to the Mongo database.
   </tr>
   <tr>
     <td>compressed_records</td>
-    <td>Whether to compress record metadata when it is stored in Mongo. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default.</td>
+    <td>Whether to compress record metadata when it is stored in MongoDB. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default. Turn off if you use TokuMX instead of MongoDB (TokuMX has built-in compression).</td>
   </tr>
 </table>
 
