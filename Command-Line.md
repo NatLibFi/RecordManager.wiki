@@ -82,8 +82,12 @@ Command to run: `php manage.php --func=...`
           <td>Display the contents of a single record</td>
         </tr>
         <tr>
+          <td>markdeleted</td>
+          <td>Mark all records from the given data source deleted. This is a soft delete that can be gracefully handled by a subsequent solrupdate.</td>
+        </tr>
+        <tr>
           <td>deletesource</td>
-          <td>Delete all records of the given data source from the database</td>
+          <td>Delete all records of the given data source from the database. Note that this may leave some dangling dedup records behind, so an updatesolr run may be needed after subsequent reharvesting or deletesolr.</td>
         </tr>
         <tr>
           <td>deletesolr</td>
