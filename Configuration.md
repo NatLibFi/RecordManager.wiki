@@ -338,6 +338,15 @@ Data Source settings are further divided into two categories. The first category
         </table>
 </td>
   </tr>
+  <tr>
+    <td>extraFields[]</td>
+    <td>An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g.<br>
+<pre>    
+extraFields[] = building:mainLibrary
+extraFields[] = sector_str_mv:library
+</pre>
+    </td>
+  </tr>
 
 </table>
 
