@@ -26,7 +26,7 @@ There are currently four different ways to get records into RecordManager's Mong
 1. OAI-PMH harvesting
 2. Direct file load
 3. [MetaLib IRD harvesting](wiki/Harvesting-MetaLib-IRDs)
-4. SFX export harvesting
+4. [SFX export harvesting](wiki/Harvesting-SFX-Objects)
 
 The normal ways to get data in are OAI-PMH and loading files. The [configuration page](wiki/Configuration) explains all the related settings, and there are also multiple sample configurations in conf/datasources.ini.sample.
 
