@@ -52,6 +52,10 @@ Parameters:
     <td>override</td>
     <td>Optional parameter to start harvesting using a specific resumptionToken. Note that resumptionTokens might have a limited lifetime. Must not be used with --source=* parameter.</td>
   </tr>
+  <tr>
+    <td>reharvest</td>
+    <td>Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implied --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available.</td>
+  </tr>
 </table>
 
 ## Management
