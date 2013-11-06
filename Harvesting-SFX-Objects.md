@@ -25,6 +25,8 @@ Now the export directory needs to be added and any SFX instances' scratch direct
     
 For more information on SFX exports, see the SFX documentation. Make sure to also delete old export files periodically, but keep the txt status file for the incremental exports to work properly.
 
+### Exporting non-shared SFX instances
+
 Here is a sample configuration for an SFX Export Profile:
 
     Profile Name: 
