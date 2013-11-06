@@ -25,7 +25,7 @@ Now the export directory needs to be added and any SFX instances' scratch direct
     
 For more information on SFX exports, see the SFX documentation. Make sure to also delete old export files periodically, but keep the txt status file for the incremental exports to work properly.
 
-### Exporting non-shared SFX instances
+### Exporting institutions using non-shared SFX instances
 
 Here is a sample configuration for an SFX Export Profile:
 
@@ -73,3 +73,35 @@ Here is a sample script from the National Library of Finland called from crontab
     ${SFXCTRL_HOME}/admin/kbtools/export.pl --mode=profile --profile=${profile} --compare=${comparefile}
 
 Note that if you change the export parameters (e.g. to include/exclude monographs), you may have to start anew the export on SFX side and also delete and reharvest it in RecordManager. SFX stores export data in [instance]/dbs/scratch, and the comparison files in [instance]/dbs/scratch/e_collection_update. Make sure to clean up both.
+
+### Exporting institutions using shared SFX instances
+
+Here is a sample configuration for an SFX Export Profile:
+
+    Profile Name: 
+    FinnaINST
+    
+    Profile Description: 
+    something
+    
+    Select Output format: 
+    XML
+    
+    Export which object types: 
+    [X] Serials [X] Monographs
+    
+    Export active portfolios with the following services:
+    [X] getFullTxt
+    
+    Export from ALL targets.
+    
+    [X] Compare with previous export file (selected at time of export)
+    [X] Exclude objects that were not changed
+    
+    Specify export file prefix: finna
+    
+    Specify base-URL (856 $u): (sfx base address)
+    and link text (856 $y): SFX
+    
+    [X] Add categories to the export file
+    [X] Include author information
