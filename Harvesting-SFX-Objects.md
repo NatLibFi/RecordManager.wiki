@@ -85,8 +85,12 @@ Here is a sample configuration for an SFX Export Profile:
     something
     
     Select Output format: 
-    XML
-    
+    XML  
+
+    Restrict to the following
+    institutes/groups (optional): 
+    INST 
+
     Export which object types: 
     [X] Serials [X] Monographs
     
@@ -98,10 +102,32 @@ Here is a sample configuration for an SFX Export Profile:
     [X] Compare with previous export file (selected at time of export)
     [X] Exclude objects that were not changed
     
-    Specify export file prefix: finna
+    Specify export file prefix: finnaINST
     
     Specify base-URL (856 $u): (sfx base address)
     and link text (856 $y): SFX
     
     [X] Add categories to the export file
     [X] Include author information
+
+Here is a sample script from the National Library of Finland called from crontab to run the export daily:
+
+    #!/bin/tcsh
+    
+    set prefix=finna
+    set profile=Finna
+
+    if ( $#argv == 2 ) then
+      set prefix = $1
+      set profile = $2
+    endif
+
+    set comparefile=`ls -1r ${SFXCTRL_SCRATCH}/e_collection_update | grep "^${prefix}" | head -1`
+    if ("${comparefile}" == "") then
+      touch "${SFXCTRL_SCRATCH}/e_collection_update/tmp_${prefix}_empty"
+      set comparefile="tmp_${prefix}_empty"
+    endif
+    
+    ${SFXCTRL_HOME}/admin/kbtools/export.pl --mode=profile --profile=${profile} --compare=${comparefile}
+
+Note that if you change the export parameters (e.g. to include/exclude monographs), you may have to start anew the export on SFX side and also delete and reharvest it in RecordManager. SFX stores export data in [instance]/dbs/scratch, and the comparison files in [instance]/dbs/scratch/e_collection_update. Make sure to clean up both.
