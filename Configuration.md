@@ -121,6 +121,9 @@ These settings are specific to the OAI-PMH provider. It is not a mandatory part 
     <td>set_definitions</td>
     <td>File that contains the set definitions (for selective harvesting)</td>
   </tr>
+  <tr>
+    <td>transformation_to_[format]</td>
+    <td>XSL transformation to be used for outputting records in the given [format] in OAI-PMH provider</td>
 </table>
 
 ### Record Classes
