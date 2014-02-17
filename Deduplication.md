@@ -5,18 +5,25 @@ Deduplicated records are marked with the same dedup id in the Mongo database. Th
 
 ## Deduplication Algorithm
 
-This is the flow for finding a duplicate for a record (1st March 2012, subject to change):
+This is the flow for finding a duplicate for a record (17 Feb 2014, subject to change):
 
-1. Find candidates for deduplication using ISBNs first and title keys (see below) then if no match is found with ISBN.
-2. Discard if record is from the same source
-3. Positive match if a matching ISBN is found
-4. Discard if formats don't match
-5. Discard if publication years don't match
-6. Continue if any series ISSN's match
-7. Continue if any series numberings match
-8. Discard if the normalized title for either record is empty
-9. Continue if levenshtein distance between the titles is less than 10%
-10. Positive match if authors match (see below) or levenshtein distance between them is less than 20%
+1. Find candidates for deduplication using ISBNs first, other ID fields (MARC 015, 016 and 024) second and title keys (see below) then as a last resort
+2. Discard if the candidate is from the same source or deleted
+3. Discard if the candidate has a matching ISBN and a previous ISBN match failed
+4. Discard if the candidate has a matching ID field and a previous ID match failed
+5. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
+6. Positive match if a common ISBN is found, no further checks performed
+7. Positive match if a common ID is found, no further checks performed
+8. Discard if both records have ISSN's but none match
+9. Discard if formats don't match
+10. Discard if publication years don't match
+11. Discard if page counts are not within 10 pages
+12. Discard if any series ISSN's don't match
+13. Discard if any series numberings don't match
+14. Discard if the normalized title for either record is empty
+15. Discard if levenshtein distance between the titles is equal or more than 10%
+16. Discard if authors don't match (see below) or levenshtein distance between them is equal or more than 20%
+17. Positive match
 
 ### String Normalization
 
