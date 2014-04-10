@@ -19,6 +19,37 @@ This section contains general settings.
     <td>timezone</td>
     <td>Local time zone used to convert date stamps to/from OAI-PMH providers.</td>
   </tr>
+  <tr>
+    <td>abbreviations</td>
+    <td>Name of a file containing abbreviations. When removing trailing periods, any abbreviations are left intact.</td>
+  </tr>
+  <tr>
+    <td>full_title_prefixes</td>
+    <td>Name of a file containing title prefixes. If a title starts with a listed title prefix, it will not be shortened in title_keys (for deduplication). Add frequently found titles, such as "visual approach chart" to the list</td>
+  </tr>
+  <tr>
+    <td>articles</td>
+    <td>Name of a file containing articles that should be removed from the beginning of a title for sorting.</td>
+  </tr>
+</table>
+
+### Harvesting
+
+This section contains settings controlling OAI-PMH harvesting.
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>max_tries</td>
+    <td>Number of attempts to fetch data from the OAI-PMH provider. Default is 5.</td>
+  </tr>
+  <tr>
+    <td>retry_wait</td>
+    <td>Wait time between request attempts in seconds. Default is 30.</td>
+  </tr>
 </table>
 
 
@@ -44,7 +75,7 @@ This section specifies how to connect to the Mongo database.
     <td>Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
   </tr>
   <tr>
-    <td>compressed_records</td>
+    <td>compress_records</td>
     <td>Whether to compress record metadata when it is stored in MongoDB. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default. Turn off if you use TokuMX instead of MongoDB (TokuMX has built-in compression).</td>
   </tr>
 </table>
@@ -75,12 +106,28 @@ This section contains settings used when running the direct Solr updates from Re
     <td>Password if basic http authentication is required to connect to the Solr index for update</td>
   </tr>
   <tr>
+    <td>background_update</td>
+    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default. Requires the pcntl extension in PHP.</td>
+  </tr>
+  <tr>
+    <td>max_update_tries</td>
+    <td>Maximum number of tries to send an update to Solr. Default is 15.</td>
+  </tr>
+  <tr>
+    <td>update_retry_wait</td>
+    <td>Wait time between Solr update request attempts in seconds. Default is 60.</td>
+  </tr>
+  <tr>
     <td>merge_records</td>
     <td>If true, a merged record is created for duplicate records. This merged record is indexed alongside normal records. The merged record is marked with field merged_boolean=true and the normal records belonging to it with merged_child_boolean=true. This allows the merged child records to be excluded from search results, and replacing the merged record in result list with the appropriate original record (requires that VuFind support this, see <a href="http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php">sys/Solr.php</a> for our customization to do this).</td>
   </tr>
   <tr>
-    <td>background_update</td>
-    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default. Requires the pcntl extension in PHP.</td>
+    <td>merged_fields</td>
+    <td>A comma-separated list of fields to be added to the merged records. Default contains the typical VuFind fields: institution,collection,building,language,physical,publisher,publishDate,contents,url,ctrlnum,author2,author_additional,title_alt,title_old,title_new,dateSpan,series,series2,topic,genre,geographic,era,long_lat,isbn,issn
+  </tr>
+  <tr>
+    <td>format_in_allfields</td>
+    <td>Whether the format (e.g. "Book") should be added to allfields. Default is false.
   </tr>
   <tr>
     <td>unicode_normalization_form</td>
