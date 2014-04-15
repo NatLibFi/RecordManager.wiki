@@ -31,6 +31,10 @@ This section contains general settings.
     <td>articles</td>
     <td>Name of a file containing articles that should be removed from the beginning of a title for sorting.</td>
   </tr>
+  <tr>
+    <td>merge_handler</td>
+    <td>Name of the class and .php file containing the methods for record merging. Default is MergeHandler, which can be subclassed for modifications. Then the subclass can be specified here.</td>
+  </tr>
 </table>
 
 ### Harvesting
@@ -107,7 +111,7 @@ This section contains settings used when running the direct Solr updates from Re
   </tr>
   <tr>
     <td>background_update</td>
-    <td>If true, Solr http calls are made in the background so that the next batch can be prepared while Solr is processing the update. Disabled by default. Requires the pcntl extension in PHP.</td>
+    <td>Number of background tasks to be used for making Solr http calls. Can improve indexing performance as batches of records can be created and sent to Solr in parallel. Disabled (0) by default. Requires the pcntl extension in PHP.</td>
   </tr>
   <tr>
     <td>max_update_tries</td>
@@ -123,7 +127,15 @@ This section contains settings used when running the direct Solr updates from Re
   </tr>
   <tr>
     <td>merged_fields</td>
-    <td>A comma-separated list of fields to be added to the merged records. Default contains the typical VuFind fields: institution,collection,building,language,physical,publisher,publishDate,contents,url,ctrlnum,author2,author_additional,title_alt,title_old,title_new,dateSpan,series,series2,topic,genre,geographic,era,long_lat,isbn,issn
+    <td>A comma-separated list of multivalued fields to be added to the merged records. Default contains normal VuFind multivalued fields.
+  </tr>
+  <tr>
+    <td>single_fields</td>
+    <td>A comma-separated list of single-valued fields to be added to the merged records. Default contains normal VuFind single-valued fields apart from fullrecord. For single-valued fields only the first occurrence is taken.
+  </tr>
+  <tr>
+    <td>suffixed_merged_fields</td>
+    <td>A comma-separated list of merged fields to which the data source id is appended. Default is empty.
   </tr>
   <tr>
     <td>format_in_allfields</td>
