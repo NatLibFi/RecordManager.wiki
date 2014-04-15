@@ -32,8 +32,8 @@ This section contains general settings.
     <td>Name of a file containing articles that should be removed from the beginning of a title for sorting.</td>
   </tr>
   <tr>
-    <td>merge_handler</td>
-    <td>Name of the class and .php file containing the methods for record merging. Default is MergeHandler, which can be subclassed for modifications. Then the subclass can be specified here.</td>
+    <td>dedup_handler</td>
+    <td>Name of the class and .php file containing the methods for handling record deduplication. Default is DedupHandler, which can be subclassed for modifications and the subclass specified here.</td>
   </tr>
 </table>
 
