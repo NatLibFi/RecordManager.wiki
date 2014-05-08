@@ -114,6 +114,10 @@ This section contains settings used when running the direct Solr updates from Re
     <td>Number of background tasks to be used for making Solr http calls. Can improve indexing performance as batches of records can be created and sent to Solr in parallel. Disabled (0) by default. Requires the pcntl extension in PHP.</td>
   </tr>
   <tr>
+    <td>threaded_merged_record_update</td>
+    <td>Whether merged record update is run in parallel with individual record update. Enabling this setting may speed up indexing as server resources are utilized by two processes instead of one (especially when Solr is running on a separate server). Note that this effectively doubles background_update value as long the two processes run in parallel. Requires the pcntl extension in PHP.</td>
+  </tr>
+  <tr>
     <td>max_update_tries</td>
     <td>Maximum number of tries to send an update to Solr. Default is 15.</td>
   </tr>
