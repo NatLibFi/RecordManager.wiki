@@ -512,3 +512,32 @@ SFX KB harvest is actually "fetch export files and import them". SFX export file
 </table>
 
 The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
+
+### MetaLib CKB Harvest Specific Settings
+
+MetaLib CKB harvest is actually "fetch export files and import them". MetaLib export files are fetched according to their time stamps and processed in RecordManager.
+
+<table>
+  <tr>
+    <th>Setting</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>type</td>
+    <td>Only valid value is metalib_export. This tells RecordManager to harvest MetaLib exports via HTTP.</td>
+  </tr>
+  <tr>
+    <td>url</td>
+    <td>HTTP address of the export directory on the MetaLib server. Remember to include trailing slash.</td>
+  </tr>
+  <tr>
+    <td>filePrefix</td>
+    <td>File name prefix used to distinquish the files to be processed from any other export files</td>
+  </tr>
+  <tr>
+    <td>fileSuffix</td>
+    <td>File name suffix used to distinquish the files to be processed from any other export files</td>
+  </tr>
+</table>
+
+The MetaLib export harvest requires that a MetaLib export be scheduled to run on the MetaLib server and the results exposed via Apache. See [Harvesting MetaLib CKB Export](Harvesting MetaLib CKB Export) for information on how to set up the MetaLib side.
