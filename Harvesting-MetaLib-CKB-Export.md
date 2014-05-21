@@ -1,6 +1,6 @@
 Compared to harvesting via MetaLib X-Server, The MetaLib KnowledgeBase export harvest has the added benefit of being able to include also MetaLib categories. It requires that a knowledge base export be scheduled to run on the MetaLib server and the results exposed via Apache. 
 
-See the [Configuration](Configuration#metalib-ckb-harvest-specific-settings) page for information on the configuration parameters related to MetaLib harvesting. 
+See the [Configuration](Configuration#metalib-ckb-harvest-specific-settings) page for information on the configuration parameters related to MetaLib harvesting. Note that the sample configuration uses metalib_export.xsl to process the records. This is for normalization but also for dropping privileged information from the records right away.
 
 Here is a sample Apache configuration that could be used on the MetaLib Server (remember to change the MetaLib path if it's not m4_1):
 
