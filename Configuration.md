@@ -337,6 +337,11 @@ Data Source settings are further divided into two categories. The first category
     <td>Whether this data source needs deduplication (true/false, defaults to false)</td>
   </tr>
   <tr>
+    <td>keepMissingHierarchyMembers</td>
+    <td>Whether members of a hierarchical record not present in an imported or harvested records are kept and not deleted (true/false, defaults to false). Normally it is assumed that an imported hierarchical record contains all the child records, and those not present anymore need to be deleted, but if a record hierarchy is imported in multiple parts, this setting can be enabled to keep the previously imported parts intact. The downside is that another way to handle any deletions (e.g. OAI-PMH harvest with the [[reharvest|Command-Line#harvest]] parameter) is needed.
+    </td>
+  </tr>
+  <tr>
     <td>componentParts</td>
     <td>How component parts, if any, are handled in the data source during load to Solr:
         <table>
@@ -410,6 +415,22 @@ Data Source settings are further divided into two categories. The first category
 <pre>    
 extraFields[] = building:mainLibrary
 extraFields[] = sector_str_mv:library
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>driverParams[]</td>
+    <td>An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g.<br>
+<pre>    
+driverParams[] = "holdingsInBuilding:true"
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>enrichments[]</td>
+    <td>An array of enrichment classes to use for the records, e.g.<br>
+<pre>    
+enrichments[] = "MarcOnkiLightEnrichment"
 </pre>
     </td>
   </tr>
