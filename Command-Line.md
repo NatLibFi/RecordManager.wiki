@@ -57,7 +57,7 @@ Parameters:
   </tr>
   <tr>
     <td>reharvest[=date]</td>
-    <td>Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implied --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
+    <td>Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implies --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
   </tr>
 </table>
 
