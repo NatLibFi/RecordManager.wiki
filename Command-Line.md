@@ -102,7 +102,7 @@ Command to run: `php manage.php --func=...`
         </tr>
         <tr>
           <td>deletesource</td>
-          <td>Delete all records of the given data source from the database. Note that this may leave some dangling dedup records behind, so an updatesolr run may be needed after subsequent reharvesting or deletesolr.</td>
+          <td>Delete all records of the given data source from the database. Read [Deleting a data source](Usage#deleting-a-data-source) before using this function.</td>
         </tr>
         <tr>
           <td>deletesolr</td>
