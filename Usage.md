@@ -121,7 +121,7 @@ When all is done, let's update the Solr index with any new, changed or deleted r
 
 By default, RecordManager tracks last Solr update date and only processes new changes. `--from` parameter can be used to force processing from a given date (e.g. `--from=2011-01-01`). `--all` parameter instructs RecordManager to disregard the dates completely and load all records.
 
-## Deleting a data source
+## Deleting a Data Source
 
 It is important to follow specific steps when deleting a data source, since the records may be indexed in Solr and may also be part of a group of deduplicated records. Because of this, the recommended steps to delete a data source are:
 
