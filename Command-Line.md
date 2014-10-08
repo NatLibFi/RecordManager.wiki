@@ -25,6 +25,10 @@ Parameters:
     <td>verbose</td>
     <td>Print verbose output (for debugging purposes)</td>
   </tr>
+  <tr>
+    <td>lockfile</td>
+    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when an impport task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.</td>
+  </tr>
 </table>
 
 ## Harvest
@@ -58,6 +62,10 @@ Parameters:
   <tr>
     <td>reharvest[=date]</td>
     <td>Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implies --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
+  </tr>
+  <tr>
+    <td>lockfile</td>
+    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. harvesting task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.</td>
   </tr>
 </table>
 
@@ -106,7 +114,7 @@ Command to run: `php manage.php --func=...`
         </tr>
         <tr>
           <td>count</td>
-          <td>Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter.</td>
+          <td>Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.</td>
         </tr>
         <tr>
           <td>updategeocoding</td>
@@ -115,6 +123,18 @@ Command to run: `php manage.php --func=...`
         <tr>
           <td>resimplifygeocoding</td>
           <td>Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.</td>
+        </tr>
+        <tr>
+          <td>checkdedup</td>
+          <td>Check dedup records and verify they are correct (no dangling references etc.)</td>
+        </tr>
+        <tr>
+          <td>comparesolr</td>
+          <td>Just like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.</td>
+        </tr>
+        <tr>
+          <td>dumpsolr</td>
+          <td>Just like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.</td>
         </tr>
       </table>
 </td>
@@ -149,8 +169,32 @@ updatesolr: Import all records regardless of last update date</td>
     <td>count: Field to analyze with the count function</td>
   </tr>
   <tr>
+    <td>mapped</td>
+    <td>count: If specified, any mappings are applied to the records before counting</td>
+  </tr>
+  <tr>
     <td>file</td>
     <td>updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)</td>
+  </tr>
+  <tr>
+    <td>force</td>
+    <td>deletesolr: force data source deletion even when deduplication is enabled</td>
+  </tr>
+  <tr>
+    <td>config.section.name=value</td>
+    <td>Temporarily override a configuration setting</td>
+  </tr>
+  <tr>
+    <td>lockfile</td>
+    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.</td>
+  </tr>
+  <tr>
+    <td>comparelog</td>
+    <td>comparesolr: A log file to use when comparing records with the ones in Solr</td>
+  </tr>
+  <tr>
+    <td>dumpprefix</td>
+    <td>dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files</td>
   </tr>
 </table>
 
