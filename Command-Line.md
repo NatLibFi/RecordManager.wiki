@@ -181,7 +181,8 @@ updatesolr: Import all records regardless of last update date</td>
     <td>deletesolr: force data source deletion even when deduplication is enabled</td>
   </tr>
   <tr>
-    <td>config.section.name=value</td>
+    <td>config.section
+.name=value</td>
     <td>Temporarily override a configuration setting</td>
   </tr>
   <tr>
