@@ -139,7 +139,7 @@ It is important to follow specific steps when deleting a data source, since the 
         
 4. Delete the data source from RecordManager's database:
 
-        php manage.php --func=deletesource --source=datasource
+        php manage.php --func=deletesource --source=datasource --force
         
 5. Remove the configuration from datasources.ini  
   
