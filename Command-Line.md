@@ -12,24 +12,13 @@ The import program can be used to import files containing metadata records into 
 Command to run: `php import.php --file=filename --source=xyz ...`
 
 Parameters:
-<table>
-  <tr>
-    <td>file</td>
-    <td>Name of the file to import</td>
-  </tr>
-  <tr>
-    <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini)</td>
-  </tr>
-  <tr>
-    <td>verbose</td>
-    <td>Print verbose output (for debugging purposes)</td>
-  </tr>
-  <tr>
-    <td>lockfile</td>
-    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when an impport task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.</td>
-  </tr>
-</table>
+
+Name     | Description
+:--------|:-----------
+file     | Name of the file to import
+source   | The data source id (section name or idPrefix in datasources.ini)
+verbose  | Print verbose output (for debugging purposes)
+lockfile | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when an impport task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.
 
 ## Harvest
 
@@ -38,36 +27,16 @@ The harvest program can be used to run harvesting from OAI-PMH data sources.
 Command to run: `php harvest.php --source=xyz ...`
 
 Parameters:
-<table>
-  <tr>
-    <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined. You can also enter multiple sources by separating them with a comma.</td>
-  </tr>
-  <tr>
-    <td>from</td>
-    <td>Optional parameter to override stored start date of harvesting</td>
-  </tr>
-  <tr>
-    <td>until</td>
-    <td>Optional parameter to override stored end date of harvesting</td>
-  </tr>
-  <tr>
-    <td>verbose</td>
-    <td>Print verbose output (for debugging purposes)</td>
-  </tr>
-  <tr>
-    <td>override</td>
-    <td>Optional parameter to start harvesting using a specific resumptionToken. Note that resumptionTokens might have a limited lifetime. Must not be used with --source=* parameter.</td>
-  </tr>
-  <tr>
-    <td>reharvest[=date]</td>
-    <td>Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implies --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
-  </tr>
-  <tr>
-    <td>lockfile</td>
-    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. harvesting task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.</td>
-  </tr>
-</table>
+
+Name     | Description
+:--------|:-----------
+source   | The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined. You can also enter multiple sources by separating them with a comma.
+from     | Optional parameter to override stored start date of harvesting
+until    | Optional parameter to override stored end date of harvesting
+verbose  | Print verbose output (for debugging purposes)
+override | Optional parameter to start harvesting using a specific resumptionToken. Note that resumptionTokens might have a limited lifetime. Must not be used with --source=* parameter.</td>
+reharvest[=date] | Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implies --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
+lockfile | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. harvesting task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.
 
 ## Management
 
@@ -75,129 +44,44 @@ The management program can be used to run renormalization, deduplication and Sol
 
 Command to run: `php manage.php --func=...`
 
-<table>
-  <tr>
-    <td>func</td>
-    <td>
-      <table>
-        <tr>
-          <td>renormalize</td>
-          <td>Run normalization again for the original data</td>
-        </tr>
-        <tr>
-          <td>deduplicate</td>
-          <td>Run deduplication for records that are marked for processing by harvest, import or renormalization</td>
-        </tr>
-        <tr>
-          <td>updatesolr</td>
-          <td>Update the Solr index with any records that don't need further processing</td>
-        </tr>
-        <tr>
-          <td>dump</td>
-          <td>Display the contents of a single record</td>
-        </tr>
-        <tr>
-          <td>markdeleted</td>
-          <td>Mark all records from the given data source deleted. This is a soft delete that can be gracefully handled by a subsequent solrupdate.</td>
-        </tr>
-        <tr>
-          <td>deletesource</td>
-          <td>Delete all records of the given data source from the database. Read [Deleting a data source](Usage#deleting-a-data-source) before using this function.</td>
-        </tr>
-        <tr>
-          <td>deletesolr</td>
-          <td>Delete all records of the given data source from the Solr index</td>
-        </tr>
-        <tr>
-          <td>optimizesolr</td>
-          <td>Optimize the Solr index. Do not use unless you know what you're doing (see http://wiki.apache.org/solr/UpdateXmlMessages#A.22commit.22_and_.22optimize.22).</td>
-        </tr>
-        <tr>
-          <td>count</td>
-          <td>Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.</td>
-        </tr>
-        <tr>
-          <td>updategeocoding</td>
-          <td>Update the geocoding table according to locations listed in a file specified by the --file parameter). See [Geocoding](Geocoding) for more information.</td>
-        </tr>
-        <tr>
-          <td>resimplifygeocoding</td>
-          <td>Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.</td>
-        </tr>
-        <tr>
-          <td>checkdedup</td>
-          <td>Check dedup records and verify they are correct (no dangling references etc.)</td>
-        </tr>
-        <tr>
-          <td>comparesolr</td>
-          <td>Just like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.</td>
-        </tr>
-        <tr>
-          <td>dumpsolr</td>
-          <td>Just like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.</td>
-        </tr>
-      </table>
-</td>
-  </tr>
-  <tr>
-    <td>source</td>
-    <td>The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.</td>
-  </tr>
-  <tr>
-    <td>all</td>
-    <td>deduplicate: run deduplication for all records regardless of whether they are marked as waiting for processing<br>
-updatesolr: Import all records regardless of last update date</td>
-  </tr>
-  <tr>
-    <td>from</td>
-    <td>updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). <strong>Note: record timestamps are stored in UTC time zone.</strong></td>
-  </tr>
-  <tr>
-    <td>single</td>
-    <td>deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)</td>
-  </tr>
-  <tr>
-    <td>verbose</td>
-    <td>Print verbose output (for debugging purposes)</td>
-  </tr>
-  <tr>
-    <td>nocommit</td>
-    <td>Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)</td>
-  </tr>
-  <tr>
-    <td>field</td>
-    <td>count: Field to analyze with the count function</td>
-  </tr>
-  <tr>
-    <td>mapped</td>
-    <td>count: If specified, any mappings are applied to the records before counting</td>
-  </tr>
-  <tr>
-    <td>file</td>
-    <td>updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)</td>
-  </tr>
-  <tr>
-    <td>force</td>
-    <td>deletesolr: force data source deletion even when deduplication is enabled</td>
-  </tr>
-  <tr>
-    <td>config.section
-.name=value</td>
-    <td>Temporarily override a configuration setting</td>
-  </tr>
-  <tr>
-    <td>lockfile</td>
-    <td>If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.</td>
-  </tr>
-  <tr>
-    <td>comparelog</td>
-    <td>comparesolr: A log file to use when comparing records with the ones in Solr</td>
-  </tr>
-  <tr>
-    <td>dumpprefix</td>
-    <td>dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files</td>
-  </tr>
-</table>
+Functions (using the --func parameter):
+
+Name         | Description
+:------------|:-----------
+renormalize  | Run normalization again for the original data
+deduplicate  | Run deduplication for records that are marked for processing by harvest, import, renormalization or deletion
+updatesolr   | Update the Solr index with any records that don't need further processing
+dump         | Display the contents of a single record
+markdeleted  | Mark all records from the given data source deleted. This is a soft delete that can be gracefully handled by a subsequent solrupdate.
+deletesource | Delete all records of the given data source from the database. Read [Deleting a data source](Usage#deleting-a-data-source) before using this function.
+deletesolr   | Delete all records of the given data source from the Solr index. Use only if deduplication is not used the for the data source. Otherwise see [Deleting a data source](Usage#deleting-a-data-source)
+optimizesolr | Optimize the Solr index. Do not use unless you know what you're doing (see http://wiki.apache.org/solr/UpdateXmlMessages#A.22commit.22_and_.22optimize.22).
+count        | Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.
+updategeocoding | Update the geocoding table according to locations listed in a file specified by the --file parameter). See [Geocoding](Geocoding) for more information.</td>
+resimplifygeocoding | Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.
+checkdedup    | Check dedup records and verify they are correct (no dangling references etc.)
+comparesolr   | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
+dumpsolr      | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
+
+Parameters: 
+
+Name         | Description
+:------------|:-----------
+source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.
+all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing
+             | updatesolr: Import all records regardless of last update date
+from         | updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). *Note: record timestamps are stored in UTC time zone.*
+single       | deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
+verbose      | Print verbose output (for debugging purposes)
+nocommit     | updatesolr: Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)
+field        | count: Field to analyze with the count function
+mapped       | count: If specified, any mappings are applied to the records before counting
+file         | updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)
+force        | deletesolr: force data source deletion even when deduplication is enabled
+config.section.name=value | Temporarily override a configuration setting
+lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.
+comparelog   | comparesolr: A log file to use when comparing records with the ones in Solr
+dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files
 
 ## Export
 
