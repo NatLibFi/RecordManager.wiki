@@ -121,6 +121,29 @@ When all is done, let's update the Solr index with any new, changed or deleted r
 
 By default, RecordManager tracks last Solr update date and only processes new changes. `--from` parameter can be used to force processing from a given date (e.g. `--from=2011-01-01`). `--all` parameter instructs RecordManager to disregard the dates completely and load all records.
 
+## Deleting a data source
+
+It is important to follow specific steps when deleting a data source, since the records may be indexed in Solr and may also be part of a group of deduplicated records. Because of this, the recommended steps to delete a data source are:
+
+1. Mark the data source deleted:
+    
+        php manage.php --func=markdeleted --source=datasource
+
+2. Run deduplication (if in use):
+
+        php manage.php --func=deduplicate
+        
+3. Update Solr index:
+
+        php manage.php --func=updatesolr
+        
+4. Delete the data source from RecordManager's database:
+
+        php manage.php --func=deletesource --source=datasource
+        
+5. Remove the configuration from datasources.ini  
+  
+
 ## Records in the Mongo Database
 
 RecordManager stores the records in the Mongo database defined in recordmanager.ini (default recman) in record collection. Records from different sources are distinguished using the source prefix in their ID's (_id in Mongo) and source_id field.
