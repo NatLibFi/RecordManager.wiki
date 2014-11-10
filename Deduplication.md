@@ -9,13 +9,13 @@ This is the flow for finding a duplicate for a record (17 Feb 2014, subject to c
 
 1. Find candidates for deduplication using ISBNs first, other ID fields (MARC 015, 016 and 024) second and title keys (see below) then as a last resort
 2. Discard if the candidate is from the same source or deleted
-3. Discard if the candidate has a matching ISBN and a previous ISBN match failed
-4. Discard if the candidate has a matching ID field and a previous ID match failed
-5. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
-6. Positive match if a common ISBN is found, no further checks performed
-7. Positive match if a common ID is found, no further checks performed
-8. Discard if both records have ISSN's but none match
-9. Discard if formats don't match
+3. Discard if formats don't match
+4. Discard if the candidate has a matching ISBN and a previous ISBN match failed
+5. Discard if the candidate has a matching ID field and a previous ID match failed
+6. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
+7. Positive match if a common ISBN is found, no further checks performed
+8. Positive match if a common ID is found, no further checks performed
+9. Discard if both records have ISSN's but none match
 10. Discard if publication years don't match
 11. Discard if page counts are not within 10 pages
 12. Discard if any series ISSN's don't match
