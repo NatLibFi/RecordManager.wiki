@@ -135,11 +135,15 @@ This section contains settings used when running the direct Solr updates from Re
   </tr>
   <tr>
     <td>single_fields</td>
-    <td>A comma-separated list of single-valued fields to be added to the merged records. Default contains normal VuFind single-valued fields apart from fullrecord. For single-valued fields only the first occurrence is taken.
+    <td>A comma-separated list of single-valued fields to be added to the merged records. Default contains normal VuFind single-valued fields apart from fullrecord. For single-valued fields only the first occurrence is taken.</td>
   </tr>
   <tr>
     <td>suffixed_merged_fields</td>
-    <td>A comma-separated list of merged fields to which the data source id is appended. Default is empty.
+    <td>A comma-separated list of merged fields to which the data source id is appended. Default is empty.</td>
+  </tr>
+  <tr>
+    <td>ignore_in_comparison</td>
+    <td>A comma-separated list of fields that are ignored in comparesolr function.</td>
   </tr>
   <tr>
     <td>format_in_allfields</td>
