@@ -57,11 +57,9 @@ deletesource | Delete all records of the given data source from the database. *R
 deletesolr   | Delete all records of the given data source from the Solr index. *Use only if deduplication is not used the for the data source*. Otherwise see [Deleting a data source](Usage#deleting-a-data-source)
 optimizesolr | Optimize the Solr index. Do not use unless you know what you're doing (see [Solr Documentation](http://wiki.apache.org/solr/UpdateXmlMessages#A.22commit.22_and_.22optimize.22)).
 count        | Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.
-updategeocoding | Update the geocoding table according to locations listed in a file specified by the --file parameter). See [Geocoding](Geocoding) for more information.</td>
-resimplifygeocoding | Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.
-checkdedup    | Check dedup records and verify they are correct (no dangling references etc.)
-comparesolr   | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
-dumpsolr      | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
+checkdedup   | Check dedup records and verify they are correct (no dangling references etc.)
+comparesolr  | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
+dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
 
 Parameters: 
 
@@ -76,7 +74,6 @@ verbose      | Print verbose output (for debugging purposes)
 nocommit     | updatesolr: Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)
 field        | count: Field to analyze with the count function
 mapped       | count: If specified, any mappings are applied to the records before counting
-file         | updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)
 force        | deletesolr: force data source deletion even when deduplication is enabled
 config.section.name=value | Temporarily override a configuration setting
 lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.
