@@ -1,215 +1,115 @@
-# Configuration
+# Command Line Reference
 
-RecordManager configuration can be divided to two categories, the general RecordManager settings and data source settings. The default distribution contains sample configuration files in the conf directory. They need to be copied from datasources.ini.sample to datasources.ini and recordmanager.ini.sample to recordmanager.ini.
+All the command line programs should report their activities and end with a summary. If a program ends abruptly without an error or success message, see the PHP error log for any errors, or try to run the program with the `--verbose` parameter to see more verbose output on its activity.
 
-## General Settings
+Configuration parameters can be changed on the fly with the `--config` switch, e.g.
+`php manage.php --func=updatesolr --config.Solr.update_url=http://localhost:8983/solr/update`
 
-General settings are in recordmanager.ini.
+## Import
 
-### Site
+The import program can be used to import files containing metadata records into the RecordManager database.
 
-This section contains general settings.
+Command to run: `php import.php --file=filename --source=xyz ...`
 
-Setting          | Description
-:----------------|:----------------
-timezone         | Local time zone used to convert date stamps to/from OAI-PMH providers.
-abbreviations    | Name of a file containing abbreviations. When removing trailing periods, any abbreviations are left intact.
-full_title_prefixes | Name of a file containing title prefixes. If a title starts with a listed title prefix, it will not be shortened in title_keys (for deduplication). Add frequently found titles, such as "visual approach chart" to the list
-articles         | Name of a file containing articles that should be removed from the beginning of a title for sorting.
-dedup_handler    | Name of the class and .php file containing the methods for handling record deduplication. Default is DedupHandler, which can be subclassed for modifications and the subclass specified here.
+Parameters:
 
-### Harvesting
+Name         | Description
+:------------|:-----------
+file         | Name of the file to import
+source       | The data source id (section name or idPrefix in datasources.ini)
+verbose      | Print verbose output (for debugging purposes)
+lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when an impport task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.
 
-This section contains settings controlling OAI-PMH harvesting.
+## Harvest
 
-Setting          | Description
-:----------------|:----------------
-max_tries        | Number of attempts to fetch data from the OAI-PMH provider. Default is 5. RecordManager will try a harvesting request at most max_tries times if it fails for any reason.
-retry_wait       | Delay between request attempts in seconds. Default is 30.
+The harvest program can be used to run harvesting from OAI-PMH data sources.
+
+Command to run: `php harvest.php --source=xyz ...`
+
+Parameters:
+
+Name         | Description
+:------------|:-----------
+source       | The data source id (section name or idPrefix in datasources.ini) or * if harvesting is to be run for all data sources that have url defined. You can also enter multiple sources by separating them with a comma.
+from         | Optional parameter to override stored start date of harvesting
+until        | Optional parameter to override stored end date of harvesting
+verbose      | Print verbose output (for debugging purposes)
+override     | Optional parameter to start harvesting using a specific resumptionToken. Note that resumptionTokens might have a limited lifetime. Must not be used with --source=* parameter.</td>
+reharvest[=date] | Perform a reharvesting, that will mark deleted all records that are not received during the harvesting. Also implies --all. Useful when an OAI-PMH data source or harvesting settings have changed so that a different set of records is available. You can also specify the date and time to be used as baseline instead of harvesting start moment e.g. if harvesting was previously interrupted.</td>
+lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. harvesting task is scheduled regularly, and there's no certainty that the previous task is completed before the next one is scheduled.
+
+## Management
+
+The management program can be used to run renormalization, deduplication and Solr update process.
+
+Command to run: `php manage.php --func=...`
+
+Functions (using the --func parameter):
+
+Name         | Description
+:------------|:-----------
+renormalize  | Run normalization again for the original data
+deduplicate  | Run deduplication for records that are marked for processing by harvest, import, renormalization or deletion
+updatesolr   | Update the Solr index with any records that don't need further processing
+dump         | Display the contents of a single record
+markdeleted  | Mark all records from the given data source deleted. This is a soft delete that can be gracefully handled by a subsequent solrupdate.
+deletesource | Delete all records of the given data source from the database. *Read [Deleting a data source](Usage#deleting-a-data-source) before using this function*.
+deletesolr   | Delete all records of the given data source from the Solr index. *Use only if deduplication is not used the for the data source*. Otherwise see [Deleting a data source](Usage#deleting-a-data-source)
+optimizesolr | Optimize the Solr index. Do not use unless you know what you're doing (see [Solr Documentation](http://wiki.apache.org/solr/UpdateXmlMessages#A.22commit.22_and_.22optimize.22)).
+count        | Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.
+updategeocoding | Update the geocoding table according to locations listed in a file specified by the --file parameter). See [Geocoding](Geocoding) for more information.</td>
+resimplifygeocoding | Resimplify the geocoding table according to current config rules. Simplification is done during updategeocoding, but if the rules are changed, simplification needs to be done again. See [Geocoding](Geocoding) for more information.
+checkdedup    | Check dedup records and verify they are correct (no dangling references etc.)
+comparesolr   | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
+dumpsolr      | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
+
+Parameters: 
+
+Name         | Description
+:------------|:-----------
+source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.
+all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing
+             | updatesolr: Import all records regardless of last update date
+from         | updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). *Note: record timestamps are stored in UTC time zone.*
+single       | deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
+verbose      | Print verbose output (for debugging purposes)
+nocommit     | updatesolr: Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)
+field        | count: Field to analyze with the count function
+mapped       | count: If specified, any mappings are applied to the records before counting
+file         | updategeocoding: File containing locations to be geocoded (can be created with e.g. the count function, though the counts need to be stripped out first)
+force        | deletesolr: force data source deletion even when deduplication is enabled
+config.section.name=value | Temporarily override a configuration setting
+lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.
+comparelog   | comparesolr: A log file to use when comparing records with the ones in Solr
+dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files
+
+## Export
+
+The export program can be used to export data from the RecordManager database.
+
+Command to run: `php export.php --file=filename`
+
+Parameters:
+
+Name         | Description
+:------------|:-----------
+file         | File to write the records to. Any existing file will be overwritten. --file=- can be used along with --quiet for using stdout with piping to further processing
+deleted      | File where IDs of any deleted records are written (one per line)
+from         | Date since last export so that only changes are exported.
+quiet        | Disable progress reports and any other messages
+skip         | Skip can be used to jump over x records per a single exported record to create a subset of records from the data source.
+source       | A data source id (section name or idPrefix in datasources.ini) that can be specified to export only a single data source
+single       | Export only a single record. Useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
+xpath        | Export only records matching an XPath expression to e.g. dump records containing a specific field. See examples below.
+verbose      | Print verbose output (for debugging purposes)
+
+###xpath parameter Examples
+
+To export MARC records that have a 740 field:
+        
+    php export.php --file=- --xpath=//datafield[@tag='740']<br>
 
 
-### Mongo
+To match the field contents:
 
-This section specifies how to connect to the Mongo database.
-
-Setting          | Description
-:----------------|:----------------
-url              | Mongo connection string in format mongodb:///tmp/mongodb-27017.sock (preferred) or mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb:///tmp/mongodb-27017.sock can be used. **Using unix sockets provide a significant performance advantage over TCP/IP.**
-database         | Mongo database to be used
-counts           | Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
-compress_records | Whether to compress record metadata when it is stored in MongoDB. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default. Turn off if you use TokuMX instead of MongoDB (TokuMX has built-in compression).
-connect_timeout  | Connection timeout in milliseconds. Default is 300 000 ms.
-cursor_timeout   | Cursor timeout in milliseconds. Might be needed if a cursor doesn't live long enough for the whole operation to complete. Default is 300 000 ms.
-
-
-### Solr
-
-This section contains settings used when running the direct Solr updates from RecordManager. These settings are not needed if updatesolr function is not used. Note that RecordManager uses the JSON update method which requires a fairly recent Solr version, and in some cases that the method be enabled separately. See http://wiki.apache.org/solr/UpdateJSON for more information.
-
-Setting          | Description
-:----------------|:----------------
-update_url       | The url used for the JSON update in Solr
-max_commit_interval | Maximum number of record updates to send to Solr between commits. Note that Solr also has settings for automatic commit that may override this and cause more frequent commits. Committing changes means that the updated version of the search index is brought online, which requires some resources for warmup etc. Therefore it is recommended to keep the commit interval at a fairly high value. A commit is always done at the end of the Solr update process regardless of this setting, if there were changes and the --nocommit parameter was not used.
-username         | User name if basic http authentication is required to connect to the Solr index for update
-password         | Password if basic http authentication is required to connect to the Solr index for update
-background_update | Number of background tasks to be used for making Solr http calls. Can improve indexing performance as batches of records can be created and sent to Solr in parallel. Disabled (0) by default. Requires the pcntl extension in PHP.
-threaded_merged_record_update | Whether merged record update is run in parallel with individual record update. Default is false. Enabling this setting may speed up indexing as server resources are utilized by two processes instead of one (especially when Solr is running on a separate server). Note that this effectively doubles background_update value as long as the two processes run in parallel. Requires the pcntl extension in PHP.
-max_update_tries | Maximum number of tries to send an update to Solr. Default is 15. Useful for keeping a RecordManager solrupdate task running when Solr is restarted.
-update_retry_wait | Delay between Solr update request attempts in seconds. Default is 60.
-merge_records    | If true, a merged record is created for duplicate records. This merged record is indexed alongside normal records. The merged record is marked with field merged_boolean=true and the normal records belonging to it with merged_child_boolean=true. This allows the merged child records to be excluded from search results, and replacing the merged record in result list with the appropriate original record (requires that VuFind support this. Support is included since VuFind 2.3, but for VuFind 1.x see <a href="http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php">sys/Solr.php</a> for our customization).
-merged_fields    | A comma-separated list of multivalued fields to be added to the merged records. Default contains normal VuFind multivalued fields.
-single_fields    | A comma-separated list of single-valued fields to be added to the merged records. Default contains normal VuFind single-valued fields apart from fullrecord. For single-valued fields only the first occurrence is taken.
-suffixed_merged_fields | A comma-separated list of merged fields to which the data source id is appended. Default is empty.
-ignore_in_comparison | A comma-separated list of fields that are ignored in comparesolr function (typically fields that are created with Solr's copyField command or where stored="false").
-format_in_allfields | Whether the format (e.g. "Book") should be added to allfields. Default is false.
-unicode_normalization_form | Unicode normalization form to use. Valid values: NFC, NFD, NFKC and NFKD. See e.g. [http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization](http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization) for more information.
-
-### OAI-PMH
-
-These settings are specific to the OAI-PMH provider. It is not a mandatory part of RecordManager, but with it RecordManager can be used as an OAI-PMH aggregator. See [Setting up the OAI-PMH Provider](Setting-up-the-OAI-PMH-Provider) for more information on setting up the OAI-PMH provider.
-
-Setting          | Description
-:----------------|:----------------
-repository_name  | Name of the repository displayed in the Identify response
-base_url         | Base url of the provider (e.g. http://x.y.z/oai-pmh with the default configuration)
-admin_email      | Email address displayed in the Identify response
-result_limit     | Limit of results per single response (additional results are requested with a resumptionToken)
-format_definitions | File that contains the descriptions of the available metadata formats
-set_definitions  | File that contains the set definitions (for selective harvesting)
-transformation_to_[format] | XSL transformation to be used for outputting records in the given [format] in OAI-PMH provider
-
-### Record Classes
-
-These settings provide mappings between formats and the record classes used to process them. By default the class used is FormatRecord where Format is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc=MyOwnMarcRecord). An example of creating a custom record class that can override or add functionality to the original one can be found in classes/NdlEadRecord.php.
-
-### Log
-
-Setting          | Description
-:----------------|:----------------
-log_file         | File where RecordManager writes its log
-log_level        | The level of information written to the log file. It is recommended to keep this at least at level 2, and level 3 is also safe for production use, but level 4 might cause the log file size to increase rapidly. See table below for log levels.
-error_email      | An optional email address, or a comma-separated list of email addresses, where a message is sent if any fatal errors are encountered
-
-#### Log Levels
-
-Level | Description
-:-----|:----------------
-4     | Debug, the most verbose level
-3     | Info, some extra information in addition to errors and warnings
-2     | Warning, only errors and warning messages
-1     | Error, only errors are logged
-0     | Fatal, only fatal errors that prevent continuing the current function are logged
-
-
-## Data Source Settings
-
-Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. All data source settings always belong to a section that identifies the data source. The section name is is used as the "source" parameter in the command line programs.
-
-### Common Settings
-
-Setting          | Description
-:----------------|:----------------
-idPrefix         | By default the section name in datasources.ini is used as an identifier prefix for the institution. idPrefix can be used to override this e.g. in case multiple OAI-PMH sets need to be harvested from the same data source (which requires multiple uniquely named sections in datasources.ini).
-institution      | The institution code mapped to the data source. Used e.g. to fill an organization field in the Solr index.
-recordXPath      | An xpath expression used when loading records from a file to identify a single record (e.g. //record)
-oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. ../../header/identifier).
-format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
-preTransformation | Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)
-recordSplitter   | Optional XSL transformation or PHP class used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See classes/EadSplitter.php for an example implementation of a PHP-based splitter or transformations/EadSplit.xsl for an example of XSL transformation. Specify only the .xsl or .php file name without path.
-normalization    | Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory (enter only the file name, no path). The properties file further defines the actual XSL transformation and any PHP-based helper functions or classes used in the transformation.
-solrTransformation | XSL Transformation to be used when converting a record for import to Solr. Must be specified if the record driver does not provide a usable toSolrArray method. Points to a properties file in transformations directory.
-dedup            | Whether this data source needs deduplication (true/false, defaults to false)
-keepMissingHierarchyMembers | Whether members of a hierarchical record not present in an imported or harvested records are kept and not deleted (true/false, defaults to false). Normally it is assumed that an imported hierarchical record contains all the child records, and those not present anymore need to be deleted, but if a record hierarchy is imported in multiple parts, this setting can be enabled to keep the previously imported parts intact. The downside is that another way to handle any deletions (e.g. OAI-PMH harvest with the [[reharvest|Command-Line#harvest]] parameter) is needed.
-componentParts | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
-indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
-{field}_mapping | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
-institutionInBuilding | How institution is converted to building field. See below for possible values.
-extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
-driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`
-enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
-
-#### Possible Settings for componentParts
-
-Setting          | Description
-:----------------|:----------------
-as_is            | No special handling (default)
-merge_all        | Merge all component parts to their host records
-merge_non_articles | Merge to host record unless article (including e-journal articles)
-merge_non_earticles | Merge to host record unless e-journal article
-
-#### Possible Settings for institutionInBuilding
-
-Setting          | Description
-:----------------|:----------------
-default          | Use institution setting from datasources.ini
-"none"           | No mapping. Note that due to PHP ini file handling, the quotes are required.
-driver           | Use whatever the record driver provided in institution field
-source           | Use source id
-institution/source | Use institution and source id separated with a slash
-
-#### Mapping Files
-
-The mapping files are simple .ini-style files where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.
-
-There are a couple of special mapping strings that can be used to provide default values:
-
-    ; A default value of xyz is used if none of the other strings match
-    ##default = xyz
-    ; A default for a singlevalued field where no original value exists
-    ##empty = xyz
-    ; A default for a multivalued field where no original value exists
-    ##emptyarray = xyz
-
-### OAI-PMH Harvesting Specific Settings
-
-Setting          | Description
-:----------------|:----------------
-url              | OAI-PMH provider base URL
-set              | Identifier of a set to harvest (normally found in the setSpec tag of an OAI-PMH ListSets response).  Omit this setting to harvest all records.
-metadataPrefix   | Format to harvest. The default is oai_dc.
-idSearch[]       |
-idReplace[]      | Can be used to manipulate record ID's with regular expression.
-dateGranularity  | dateGranularity is the granularity used by the server for representing dates. This may be "YYYY-MM-DDThh:mm:ssZ," "YYYY-MM-DD" or "auto" (to query the server for details). The default is "auto."
-verbose          | Can be set to true in order to log more detailed output while harvesting; this may be useful for troubleshooting purposes, but it defaults to false.
-debugLog         | Can be set to a file where all the OAI-PMH requests and responses are written. There is also a splitlog.php utility that can be used to split the responses from the debug log so that they can be reloaded with the import program. This is especially useful when testing record splitters.
-oaipmhTransformation | An XSL transformation that is applied to OAI-PMH responses before they are processed (just the name of the xsl file in the transformations directory, e.g. to strip namespaces).
-
-### MetaLib IRD Harvest Specific Settings
-
-Note that MetaLib IRD Harvest uses MetaLib X-Server. While easy to set up, it doesn't include categories in the records.
-
-Setting          | Description
-:----------------|:----------------
-type             | Only valid value is metalib. This tells RecordManager to harvest from MetaLib X-Server instead of OAI-PMH.
-url              | MetaLib X-Server address
-xUser            | User name for X-Server login
-xPassword        | Password for X-Server login
-query            | X-Server source_locate query used to identify records to be harvested (e.g. "WIN=INSTITUTE")
-
-See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/MetaLibOI/source_locate) for more information on the X-Server call used and the syntax used in query (locate_command).
-
-### MetaLib CKB Harvest Specific Settings
-
-MetaLib CKB harvest is actually "fetch export files and import them". MetaLib export files are fetched according to their time stamps and processed in RecordManager.
-
-Setting          | Description
-:----------------|:----------------
-type             | Only valid value is metalib_export. This tells RecordManager to harvest MetaLib export files via HTTP.
-url              | HTTP address of the export directory on the MetaLib server. Remember to include trailing slash.
-filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
-fileSuffix       | File name suffix used to distinquish the files to be processed from any other export files
-
-The MetaLib export harvest requires that a MetaLib export be scheduled to run on the MetaLib server and the results exposed via Apache. See [Harvesting MetaLib CKB Export](Harvesting MetaLib CKB Export) for information on how to set up the MetaLib side.
-
-### SFX KB Harvest Specific Settings
-
-SFX KB harvest is actually "fetch export files and import them". SFX export files are fetched according to their time stamps and processed in RecordManager.
-
-Setting          | Description
-:----------------|:----------------
-type             | Only valid value is sfx. This tells RecordManager to harvest SFX exports via HTTP.
-url              | HTTP address of the export directory on the SFX server
-filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
-
-The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
-
+    php export.php --file=- --xpath="//datafield[@tag='740']/subfield[@code='a' and text()='In the land of the crane']"
