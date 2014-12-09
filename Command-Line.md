@@ -90,15 +90,19 @@ Parameters:
 
 Name         | Description
 :------------|:-----------
-file         | File to write the records to. Any existing file will be overwritten. --file=- can be used along with --quiet for using stdout with piping to further processing
-deleted      | File where IDs of any deleted records are written (one per line)
-from         | Date since last export so that only changes are exported.
+file=...     | File to write the records to. Any existing file will be overwritten. --file=- can be used along with --quiet for using stdout with piping to further processing
+deleted=...  | File where IDs of any deleted records are written (one per line)
+from=...     | Date since last export so that only changes are exported (any format that PHP's strtotime function understands, but "YYYY-MM-DD" or "YYYY-MM-DD hh:mm:ss" is recommended).
 quiet        | Disable progress reports and any other messages
-skip         | Skip can be used to jump over x records per a single exported record to create a subset of records from the data source.
-source       | A data source id (section name or idPrefix in datasources.ini) that can be specified to export only a single data source
-single       | Export only a single record. Useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
-xpath        | Export only records matching an XPath expression to e.g. dump records containing a specific field. See examples below.
+skip=...     | Skip can be used to jump over x records per a single exported record to create a subset of records from the data source.
+source=...   | A data source id (section name or idPrefix in datasources.ini) that can be specified to export only a single data source or multiple sources (separated with a comma)
+single=...   | Export only a single record. Useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
+xpath=...    | Export only records matching an XPath expression to e.g. dump records containing a specific field. See examples below.
 verbose      | Print verbose output (for debugging purposes)
+sortdedup    | If specified, export file is sorted by dedup id. Helpful when e.g. checking the results of deduplication.
+dedupid=...  | deduped = Add dedup id's to records that have duplicates
+             | always  = Always add dedup id's to the records (for non-duplicate records this is the prefixed record id to keep it unique)
+             | Otherwise dedup id's are not added to the records
 
 ###xpath parameter Examples
 
