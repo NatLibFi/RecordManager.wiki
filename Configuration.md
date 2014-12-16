@@ -125,7 +125,7 @@ indexMergedParts | Whether to index merged component parts also separately with 
 {field}_mapping | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
 institutionInBuilding | How institution is converted to building field. See below for possible values.
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
-driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`
+driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`. See below for available driver parameters.
 enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
 
 #### Possible Settings for componentParts
@@ -146,6 +146,24 @@ default          | Use institution setting from datasources.ini
 driver           | Use whatever the record driver provided in institution field
 source           | Use source id
 institution/source | Use institution and source id separated with a slash
+
+#### Possible Settings for driverParams
+
+Setting          | Description
+:----------------|:----------------
+splitTitles=true | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field.
+holdingsInInstitution | Marc: Include holdings locations (852b) in building field.
+
+There are further parameters specific to NDL record drivers, and they are documented below for completeness, but the NDL drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
+
+Setting          | Description
+:----------------|:----------------
+institutionInBuilding=true | NdlLido: Add institution information into building field.
+collectionInBuilding=true  | NdlLido: Add collection information into building field.
+003InLinkingID=true | NdlMarc: Whether links from component parts to the host records include 003 field.
+projectIdIn960=true | NdlMarc: 960 field contains a project id
+categoriesIn650=true | NdlMarc: Whether 650 field contains categories (typically MetaLib records)
+
 
 #### Mapping Files
 
