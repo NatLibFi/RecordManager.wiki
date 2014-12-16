@@ -114,3 +114,15 @@ To export MARC records that have a 740 field:
 To match the field contents:
 
     php export.php --file=- --xpath="//datafield[@tag='740']/subfield[@code='a' and text()='In the land of the crane']"
+
+## Datasources
+
+The datasources program is meant for accessing and manipulating datasources.ini programmatically, though it's currently work in progress and doesn't support many features yet.
+
+Command to run: `php datasources.php --search=...`
+
+Parameters:
+
+Name         | Description
+:------------|:-----------
+search=...   | Search for something in datasources.ini and return list of data source id's as a result. Allows one to list e.g. all sources using a given format (--search='format=lido'). Note that the comparison is done on the raw data, i.e. there must be no white space or quotes between the settings and their values.
