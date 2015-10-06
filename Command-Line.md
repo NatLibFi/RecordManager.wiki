@@ -60,6 +60,7 @@ count        | Count the number of distinct occurrences of a string in a Solr fi
 checkdedup   | Check dedup records and verify they are correct (no dangling references etc.)
 comparesolr  | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
 dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
+purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
 
 Parameters: 
 
