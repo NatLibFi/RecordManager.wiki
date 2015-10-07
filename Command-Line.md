@@ -80,6 +80,7 @@ config.section.name=value | Temporarily override a configuration setting
 lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.
 comparelog   | comparesolr: A log file to use when comparing records with the ones in Solr
 dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files
+daystokeep   | purgedeleted: How many last days of deleted records to keep (just to be safe)
 
 ## Export
 
