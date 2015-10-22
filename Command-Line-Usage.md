@@ -61,13 +61,15 @@ checkdedup   | Check dedup records and verify they are correct (no dangling refe
 comparesolr  | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
 dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
 purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
+markdedup    | Mark all records for deduplication. Just like deduplicate with --all parameter, but doesn't actually start the deduplication process. Useful for situations where deduplication is scheduled to run regularly and some records just need to be queued for deduplication.
 
 Parameters: 
 
 Name         | Description
 :------------|:-----------
 source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.
-all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing
+all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing.
+               markdedup: Mark all records for deduplication.
              | updatesolr: Import all records regardless of last update date
 from         | updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). *Note: record timestamps are stored in UTC time zone.*
 single       | deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
