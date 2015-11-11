@@ -112,7 +112,7 @@ dedupid=...  | deduped = Add dedup id's to records that have duplicates
 
 To export MARC records that have a 740 field:
         
-    php export.php --file=- --xpath=//datafield[@tag='740']<br>
+    php export.php --file=- --xpath=//datafield[@tag='740']
 
 
 To match the field contents:
