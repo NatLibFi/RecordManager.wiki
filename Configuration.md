@@ -122,7 +122,7 @@ dedup            | Whether this data source needs deduplication (true/false, def
 keepMissingHierarchyMembers | Whether members of a hierarchical record not present in an imported or harvested records are kept and not deleted (true/false, defaults to false). Normally it is assumed that an imported hierarchical record contains all the child records, and those not present anymore need to be deleted, but if a record hierarchy is imported in multiple parts, this setting can be enabled to keep the previously imported parts intact. The downside is that another way to handle any deletions (e.g. OAI-PMH harvest with the [[reharvest|Command-Line#harvest]] parameter) is needed.
 componentParts | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
 indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
-{field}_mapping | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
+{field}_mapping[,regexp] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
 institutionInBuilding | How institution is converted to building field. See below for possible values.
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
 driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`. See below for available driver parameters.
@@ -167,7 +167,7 @@ categoriesIn650=true | NdlMarc: Whether 650 field contains categories (typically
 
 #### Mapping Files
 
-The mapping files are simple .ini-style files where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.
+Normal mapping files are simple .ini-style files where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.
 
 There are a couple of special mapping strings that can be used to provide default values:
 
@@ -177,6 +177,14 @@ There are a couple of special mapping strings that can be used to provide defaul
     ##empty = xyz
     ; A default for a multivalued field where no original value exists
     ##emptyarray = xyz
+
+It is also possible to use mapping files with regular expressions by adding `,regexp` after the mapping file name. With regexp files, the left-hand side is used as a regexp pattern and the right hand side as the replacement for strings that match the pattern. The expressions are tested one by one and the process ends when a match is found. Slashes must not be escaped in the pattern. In replacement $1 .. $9 can be used to denote a match in the pattern. An example:
+
+    ; Remove a number from the beginning
+    \d+(.*) = "$1"
+    
+    ; Convert a string to hierarchical using the first character as the hierarchy separator (e.g. h12 becomes h/h12)
+    (.)(.*) = "$1/$1$2
 
 ### OAI-PMH Harvesting Specific Settings
 
@@ -230,4 +238,3 @@ url              | HTTP address of the export directory on the SFX server
 filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
 
 The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
-
