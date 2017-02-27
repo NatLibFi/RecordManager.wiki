@@ -84,6 +84,13 @@ It is also possible to use mapping files with regular expressions by adding `,re
     ; Convert a string to hierarchical using the first character as the hierarchy separator (e.g. h12 becomes h/h12)
     (.)(.*) = "$1/$1$2
 
+It is possible to define an array of files for handling different levels for hierarchical fields by making the setting an array:
+
+    building_mapping[] = building.map
+    building_mapping[] = building_sub.map
+
+This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See NldMarcRecord::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
+
 ## OAI-PMH Harvesting Specific Settings
 
 Setting          | Description
