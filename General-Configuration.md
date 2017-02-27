@@ -44,7 +44,10 @@ This section contains settings used when running the direct Solr updates from Re
 
 Setting          | Description
 :----------------|:----------------
-update_url       | The url used for the JSON update in Solr
+update_url       | The url used for the JSON update in Solr (e.g. "http://localhost:8080/solr/biblio/update")
+search_url       | The url used for searching the Solr index (e.g. " http://localhost:8080/solr/biblio/select")
+admin_url        | The url used for Solr admin queries (e.g. " http://localhost:8080/solr/admin"). Used for SolrCloud status checks.
+cluster_state_check_interval | SolrCloud cluster status check interval in seconds. If a degraded status is detected, index update is temporarily disabled and RecordManager waits for the status to clear. Do not enable if not running SolrCloud.
 max_commit_interval | Maximum number of record updates to send to Solr between commits. Note that Solr also has settings for automatic commit that may override this and cause more frequent commits. Committing changes means that the updated version of the search index is brought online, which requires some resources for warmup etc. Therefore it is recommended to keep the commit interval at a fairly high value. A commit is always done at the end of the Solr update process regardless of this setting, if there were changes and the --nocommit parameter was not used.
 username         | User name if basic http authentication is required to connect to the Solr index for update
 password         | Password if basic http authentication is required to connect to the Solr index for update
