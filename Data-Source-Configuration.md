@@ -1,0 +1,138 @@
+# Data Source Settings
+
+Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. All data source settings always belong to a section that identifies the data source. The section name is is used as the "source" parameter in the command line programs.
+
+## Common Settings
+
+Setting          | Description
+:----------------|:----------------
+idPrefix         | By default the section name in datasources.ini is used as an identifier prefix for the institution. idPrefix can be used to override this e.g. in case multiple OAI-PMH sets need to be harvested from the same data source (which requires multiple uniquely named sections in datasources.ini).
+institution      | The institution code mapped to the data source. Used e.g. to fill an organization field in the Solr index.
+recordXPath      | An xpath expression used when loading records from a file to identify a single record (e.g. //record)
+oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. ../../header/identifier).
+format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
+preTransformation | Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)
+recordSplitter   | Optional XSL transformation or PHP class used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See classes/EadSplitter.php for an example implementation of a PHP-based splitter or transformations/EadSplit.xsl for an example of XSL transformation. Specify only the .xsl or .php file name without path.
+normalization    | Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory (enter only the file name, no path). The properties file further defines the actual XSL transformation and any PHP-based helper functions or classes used in the transformation.
+solrTransformation | XSL Transformation to be used when converting a record for import to Solr. Must be specified if the record driver does not provide a usable toSolrArray method. Points to a properties file in transformations directory.
+dedup            | Whether this data source needs deduplication (true/false, defaults to false)
+keepMissingHierarchyMembers | Whether members of a hierarchical record not present in an imported or harvested records are kept and not deleted (true/false, defaults to false). Normally it is assumed that an imported hierarchical record contains all the child records, and those not present anymore need to be deleted, but if a record hierarchy is imported in multiple parts, this setting can be enabled to keep the previously imported parts intact. The downside is that another way to handle any deletions (e.g. OAI-PMH harvest with the [[reharvest|Command-Line#harvest]] parameter) is needed.
+componentParts | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
+indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
+{field}_mapping[,regexp] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
+institutionInBuilding | How institution is converted to building field. See below for possible values.
+addInstitutionToBuildingBeforeMapping | Whether the institution conversion above is done before the mapping files are processed. Defaults to false, which means that building field is prefixed with the institution _after_ any mapping files are processed.
+extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
+driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`. See below for available driver parameters.
+enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
+
+### Possible Settings for componentParts
+
+Setting          | Description
+:----------------|:----------------
+as_is            | No special handling (default)
+merge_all        | Merge all component parts to their host records
+merge_non_articles | Merge to host record unless article (including e-journal articles)
+merge_non_earticles | Merge to host record unless e-journal article
+
+### Possible Settings for institutionInBuilding
+
+Setting          | Description
+:----------------|:----------------
+default          | Use institution setting from datasources.ini
+"none"           | No mapping. Note that due to PHP ini file handling, the quotes are required.
+driver           | Use whatever the record driver provided in institution field
+source           | Use source id
+institution/source | Use institution and source id separated with a slash
+
+### Possible Settings for driverParams
+
+Setting          | Description
+:----------------|:----------------
+splitTitles=true | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field.
+holdingsInInstitution | Marc: Include holdings locations (852b) in building field.
+
+There are further parameters specific to NDL record drivers, and they are documented below for completeness, but the NDL drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
+
+Setting          | Description
+:----------------|:----------------
+institutionInBuilding=true | NdlLido: Add institution information into building field.
+collectionInBuilding=true  | NdlLido: Add collection information into building field.
+003InLinkingID=true | NdlMarc: Whether links from component parts to the host records include 003 field.
+projectIdIn960=true | NdlMarc: 960 field contains a project id
+categoriesIn650=true | NdlMarc: Whether 650 field contains categories (typically MetaLib records)
+
+
+### Mapping Files
+
+Normal mapping files are simple .ini-style files where on the left side of an equals sign is the original value and on the right side the resulting value. Mappings are case-sensitive, and if multiple values in a multivalued field map to same result, only one is kept. There is a simple example mapping file in the mappings directory.
+
+There are a couple of special mapping strings that can be used to provide default values:
+
+    ; A default value of xyz is used if none of the other strings match
+    ##default = xyz
+    ; A default for a singlevalued field where no original value exists
+    ##empty = xyz
+    ; A default for a multivalued field where no original value exists
+    ##emptyarray = xyz
+
+It is also possible to use mapping files with regular expressions by adding `,regexp` after the mapping file name. With regexp files, the left-hand side is used as a regexp pattern and the right hand side as the replacement for strings that match the pattern. The expressions are tested one by one and the process ends when a match is found. Slashes must not be escaped in the pattern. In replacement $1 .. $9 can be used to denote a match in the pattern. An example:
+
+    ; Remove a number from the beginning
+    \d+(.*) = "$1"
+    
+    ; Convert a string to hierarchical using the first character as the hierarchy separator (e.g. h12 becomes h/h12)
+    (.)(.*) = "$1/$1$2
+
+## OAI-PMH Harvesting Specific Settings
+
+Setting          | Description
+:----------------|:----------------
+url              | OAI-PMH provider base URL
+set              | Identifier of a set to harvest (normally found in the setSpec tag of an OAI-PMH ListSets response).  Omit this setting to harvest all records.
+metadataPrefix   | Format to harvest. The default is oai_dc.
+idSearch[]       |
+idReplace[]      | Can be used to manipulate record ID's with regular expression.
+dateGranularity  | dateGranularity is the granularity used by the server for representing dates. This may be "YYYY-MM-DDThh:mm:ssZ," "YYYY-MM-DD" or "auto" (to query the server for details). The default is "auto."
+verbose          | Can be set to true in order to log more detailed output while harvesting; this may be useful for troubleshooting purposes, but it defaults to false.
+debugLog         | Can be set to a file where all the OAI-PMH requests and responses are written. There is also a splitlog.php utility that can be used to split the responses from the debug log so that they can be reloaded with the import program. This is especially useful when testing record splitters.
+oaipmhTransformation | An XSL transformation that is applied to OAI-PMH responses before they are processed (just the name of the xsl file in the transformations directory, e.g. to strip namespaces).
+
+## MetaLib IRD Harvest Specific Settings
+
+Note that MetaLib IRD Harvest uses MetaLib X-Server. While easy to set up, it doesn't include categories in the records.
+
+Setting          | Description
+:----------------|:----------------
+type             | Only valid value is metalib. This tells RecordManager to harvest from MetaLib X-Server instead of OAI-PMH.
+url              | MetaLib X-Server address
+xUser            | User name for X-Server login
+xPassword        | Password for X-Server login
+query            | X-Server source_locate query used to identify records to be harvested (e.g. "WIN=INSTITUTE")
+
+See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/MetaLibOI/source_locate) for more information on the X-Server call used and the syntax used in query (locate_command).
+
+## MetaLib CKB Harvest Specific Settings
+
+MetaLib CKB harvest is actually "fetch export files and import them". MetaLib export files are fetched according to their time stamps and processed in RecordManager.
+
+Setting          | Description
+:----------------|:----------------
+type             | Only valid value is metalib_export. This tells RecordManager to harvest MetaLib export files via HTTP.
+url              | HTTP address of the export directory on the MetaLib server. Remember to include trailing slash.
+filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
+fileSuffix       | File name suffix used to distinquish the files to be processed from any other export files
+
+The MetaLib export harvest requires that a MetaLib export be scheduled to run on the MetaLib server and the results exposed via Apache. See [Harvesting MetaLib CKB Export](Harvesting MetaLib CKB Export) for information on how to set up the MetaLib side.
+
+## SFX KB Harvest Specific Settings
+
+SFX KB harvest is actually "fetch export files and import them". SFX export files are fetched according to their time stamps and processed in RecordManager.
+
+Setting          | Description
+:----------------|:----------------
+type             | Only valid value is sfx. This tells RecordManager to harvest SFX exports via HTTP.
+url              | HTTP address of the export directory on the SFX server
+filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
+
+The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
