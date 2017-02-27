@@ -62,6 +62,7 @@ suffixed_merged_fields | A comma-separated list of merged fields to which the da
 ignore_in_comparison | A comma-separated list of fields that are ignored in comparesolr function (typically fields that are created with Solr's copyField command or where stored="false").
 format_in_allfields | Whether the format (e.g. "Book") should be added to allfields. Default is false.
 unicode_normalization_form | Unicode normalization form to use. Valid values: NFC, NFD, NFKC and NFKD. See e.g. the [Wikipedia entry](http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization) for more information.
+hierarchical_facets[] | An array defining hierarchical facets. These facet fields have special handling that makes them compatible with VuFind's hierarchical facets. The levels in a hierarchical facets are delimited with a slash, e.g. "MainLibrary/Fiction"
 
 ## OAI-PMH
 
