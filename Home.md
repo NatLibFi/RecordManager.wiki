@@ -19,7 +19,7 @@ The basic idea is that metadata can be harvested from multiple data sources and 
 
 # Installation 
 
-See the accompanying INSTALL file for short installation instructions.
+See the accompanying README.md file for short installation instructions.
 
 # Getting Records into RecordManager
 
