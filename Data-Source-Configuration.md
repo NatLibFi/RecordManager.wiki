@@ -49,8 +49,9 @@ institution/source | Use institution and source id separated with a slash
 
 Setting          | Description
 :----------------|:----------------
-splitTitles=true | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field.
-holdingsInInstitution | Marc: Include holdings locations (852b) in building field.
+splitTitles=true | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field. Default is false.
+holdingsInBuilding=false | Marc: Whether to include holdings locations (852b) in building field. Default is true.
+idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
 
 There are further parameters specific to NDL record drivers, and they are documented below for completeness, but the NDL drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
