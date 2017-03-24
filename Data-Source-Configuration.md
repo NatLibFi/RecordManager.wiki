@@ -80,10 +80,10 @@ There are a couple of special mapping strings that can be used to provide defaul
 It is also possible to use mapping files with regular expressions by adding `,regexp` after the mapping file name. With regexp files, the left-hand side is used as a regexp pattern and the right hand side as the replacement for strings that match the pattern. The expressions are tested one by one and the process ends when a match is found. Slashes must not be escaped in the pattern. In replacement $1 .. $9 can be used to denote a match in the pattern. An example:
 
     ; Remove a number from the beginning
-    \d+(.*) = "$1"
+    \d+(.*) = $1
     
     ; Convert a string to hierarchical using the first character as the hierarchy separator (e.g. h12 becomes h/h12)
-    (.)(.*) = "$1/$1$2
+    (.)(.*) = $1/$1$2
 
 It is possible to define an array of files for handling different levels for hierarchical fields by making the setting an array:
 
