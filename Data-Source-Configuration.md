@@ -52,6 +52,7 @@ Setting          | Description
 splitTitles=true | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field. Default is false.
 holdingsInBuilding=false | Marc: Whether to include holdings locations (852b) in building field. Default is true.
 idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
+subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b used.
 
 There are further parameters specific to NDL record drivers, and they are documented below for completeness, but the NDL drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
