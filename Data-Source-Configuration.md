@@ -63,6 +63,7 @@ collectionInBuilding=true  | NdlLido: Add collection information into building f
 003InLinkingID=true | NdlMarc: Whether links from component parts to the host records include 003 field.
 projectIdIn960=true | NdlMarc: 960 field contains a project id
 categoriesIn650=true | NdlMarc: Whether 650 field contains categories (typically MetaLib records)
+subBuilding=true    | NdlMarc : Whether 852c is indexed in building_sub_str_mv (default is false)
 
 
 ### Mapping Files
