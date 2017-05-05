@@ -30,12 +30,12 @@ This section specifies how to connect to the Mongo database.
 
 Setting          | Description
 :----------------|:----------------
-url              | Mongo connection string in format mongodb:///tmp/mongodb-27017.sock (preferred) or mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb:///tmp/mongodb-27017.sock can be used. **Using unix sockets provide a significant performance advantage over TCP/IP.**
+url              | Mongo connection string in format mongodb:///tmp/mongodb-27017.sock (preferred) or mongodb://username:password@server. In a typical default installation with Mongo residing on the same server, username and password are not needed, and mongodb:///tmp/mongodb-27017.sock can be used. **Using unix sockets provide a significant performance advantage over TCP/IP.** Note that while there are separate settings for timeouts, it might be required that the socket timeout be specified in the URL for it to take effect, e.g. `url = "mongodb:///data/mongo/mongodb-27017.sock?sockettimeoutms=3000000"`
 database         | Mongo database to be used
 counts           | Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
 compress_records | Whether to compress record metadata when it is stored in MongoDB. Compression/decompression increases CPU usage slightly but is offset by reduced disk space and I/O demand. Compression is enabled by default. Turn off if you use TokuMX instead of MongoDB (TokuMX has built-in compression).
 connect_timeout  | Connection timeout in milliseconds. Default is 300 000 ms.
-cursor_timeout   | Cursor timeout in milliseconds. Might be needed if a cursor doesn't live long enough for the whole operation to complete. Default is 300 000 ms.
+socket_timeout   | Socket timeout in milliseconds. Might be needed if the default socket timeout of 300 000 ms doesn't allow some of the slower operations to complete. Please note that there's a possibility that this setting does not take effect, in which case the timeout can be included in the connection string, e.g. `url = "mongodb:///data/mongo/mongodb-27017.sock?sockettimeoutms=3000000"`
 
 
 ## Solr
