@@ -55,16 +55,17 @@ holdingsInBuilding=false | Marc: Whether to include holdings locations (852b) in
 idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
 subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b used.
 
-There are further parameters specific to NDL record drivers, and they are documented below for completeness, but the NDL drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
+There are further parameters specific to Finna record drivers, and they are documented below for completeness, but the Finna drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
 Setting          | Description
 :----------------|:----------------
-institutionInBuilding=true | NdlLido: Add institution information into building field.
-collectionInBuilding=true  | NdlLido: Add collection information into building field.
-003InLinkingID=true | NdlMarc: Whether links from component parts to the host records include 003 field.
-projectIdIn960=true | NdlMarc: 960 field contains a project id
-categoriesIn650=true | NdlMarc: Whether 650 field contains categories (typically MetaLib records)
-subBuilding=true    | NdlMarc : Whether 852c is indexed in building_sub_str_mv (default is false)
+institutionInBuilding=true | Lido: Add institution information into building field.
+collectionInBuilding=true  | Lido: Add collection information into building field.
+003InLinkingID=true | Marc: Whether links from component parts to the host records include 003 field.
+projectIdIn960=true | Marc: 960 field contains a project id
+categoriesIn650=true | Marc: Whether 650 field contains categories (typically MetaLib records)
+subBuilding=true    | Marc : Whether 852c is indexed in building_sub_str_mv (default is false)
+splitTitles=true    | Lido: Try to split a long title to a title and a description (default is false)
 
 
 ### Mapping Files
