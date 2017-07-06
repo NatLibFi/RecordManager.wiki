@@ -50,8 +50,9 @@ cluster_state_check_interval | SolrCloud cluster status check interval in second
 max_commit_interval | Maximum number of record updates to send to Solr between commits. Note that Solr also has settings for automatic commit that may override this and cause more frequent commits. Committing changes means that the updated version of the search index is brought online, which requires some resources for warmup etc. Therefore it is recommended to keep the commit interval at a fairly high value. A commit is always done at the end of the Solr update process regardless of this setting, if there were changes and the --nocommit parameter was not used.
 username         | User name if basic http authentication is required to connect to the Solr index for update
 password         | Password if basic http authentication is required to connect to the Solr index for update
-background_update | Number of background tasks to be used for making Solr http calls. Can improve indexing performance as batches of records can be created and sent to Solr in parallel. Disabled (0) by default. Requires the pcntl extension in PHP.
-threaded_merged_record_update | Whether merged record update is run in parallel with individual record update. Default is false. Enabling this setting may speed up indexing as server resources are utilized by two processes instead of one (especially when Solr is running on a separate server). Note that this effectively doubles background_update value as long as the two processes run in parallel. Requires the pcntl extension in PHP. **N.B. Some MongoDB driver versions may have trouble with this setting enabled.**
+threaded_merged_record_update | Whether merged record update is run in parallel with individual record update. Default is false. Enabling this setting may speed up indexing as server resources are utilized by two processes instead of one (especially when Solr is running on a separate server). Note that this effectively doubles background_update value as long as the two processes run in parallel. Requires the pcntl extension in PHP.
+record_workers | Number of worker processes to use to handle records. By default no workers are used meaning that the indexing process is essentially single-threaded. Note that setting threaded_merged_record_update to true will essentially double this. Requires the pcntl extension in PHP.
+solr_update_workers | Number of worker processes to use to send updates to Solr. By default no workers are used meaning that the indexing process is essentially single-threaded. Note that setting threaded_merged_record_update to true will essentially double this. Requires the pcntl extension in PHP.
 max_update_tries | Maximum number of tries to send an update to Solr. Default is 15. Useful for keeping a RecordManager solrupdate task running when Solr is restarted.
 update_retry_wait | Delay between Solr update request attempts in seconds. Default is 60.
 merge_records    | If true, a merged record is created for duplicate records. This merged record is indexed alongside normal records. The merged record is marked with field merged_boolean=true and the normal records belonging to it with merged_child_boolean=true. This allows the merged child records to be excluded from search results, and replacing the merged record in result list with the appropriate original record (requires that VuFind support this. Support is included since VuFind 2.3, but for VuFind 1.x see <a href="http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php">sys/Solr.php</a> for our customization).
@@ -79,7 +80,13 @@ transformation_to_[format] | XSL transformation to be used for outputting record
 
 ## Record Classes
 
-These settings provide mappings between formats and the record classes used to process them. By default the class used is FormatRecord where Format is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc=MyOwnMarcRecord). An example of creating a custom record class that can override or add functionality to the original one can be found in classes/NdlEadRecord.php.
+These settings provide mappings between formats and the record classes used to process them. By default the class used is \RecordManager\Base\Record\[Format] where [Format] is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc = "\RecordManager\Custom\Record\Marc"). An example of creating a custom record class that can override or add functionality to the original one can be found in src\RecordManager\Finna\Record\Ead.php.
+
+## Default Mappings
+
+This section defines default mapping files used for the specified fields unless something else is defined in datasources.ini. Example:
+
+    language = language_codes.map
 
 ## Log
 
