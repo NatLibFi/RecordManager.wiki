@@ -9,7 +9,6 @@ RecordManager provides metadata management functionality that can be useful e.g.
 * Deduplicate records using the [fancy built-in algorithm](wiki/Deduplication)
 * Export records to files
 * Provide records to other harvesters with the built-in [OAI-PMH Provider](wiki/Setting-up-the-OAI-PMH-Provider)
-* Harvest database descriptions (IRDs) [from MetaLib](wiki/Harvesting MetaLib IRDs)
 * Harvest [SFX knowledgebase records](wiki/Harvesting SFX Objects)
 * Directly update a Solr index (VuFind)
 * Record preview support for e.g. Voyager’s “Send Record to ~~WebVoyage~~ VuFind” function (requires a bit of custom code in VuFind)
