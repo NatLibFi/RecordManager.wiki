@@ -63,7 +63,7 @@ institutionInBuilding=true | Lido: Add institution information into building fie
 collectionInBuilding=true  | Lido: Add collection information into building field.
 003InLinkingID=true | Marc: Whether links from component parts to the host records include 003 field.
 projectIdIn960=true | Marc: 960 field contains a project id
-categoriesIn650=true | Marc: Whether 650 field contains categories (typically MetaLib records)
+categoriesIn650=true | Marc: Whether 650 field contains categories (typically MARC records from MetaLib)
 subBuilding=true    | Marc : Whether 852c is indexed in building_sub_str_mv (default is false)
 splitTitles=true    | Lido: Try to split a long title to a title and a description (default is false)
 
@@ -110,33 +110,6 @@ verbose          | Can be set to true in order to log more detailed output while
 debugLog         | Can be set to a file where all the OAI-PMH requests and responses are written. There is also a splitlog.php utility that can be used to split the responses from the debug log so that they can be reloaded with the import program. This is especially useful when testing record splitters.
 oaipmhTransformation | An XSL transformation that is applied to OAI-PMH responses before they are processed (just the name of the xsl file in the transformations directory, e.g. to strip namespaces).
 
-## MetaLib IRD Harvest Specific Settings
-
-Note that MetaLib IRD Harvest uses MetaLib X-Server. While easy to set up, it doesn't include categories in the records.
-
-Setting          | Description
-:----------------|:----------------
-type             | Only valid value is metalib. This tells RecordManager to harvest from MetaLib X-Server instead of OAI-PMH.
-url              | MetaLib X-Server address
-xUser            | User name for X-Server login
-xPassword        | Password for X-Server login
-query            | X-Server source_locate query used to identify records to be harvested (e.g. "WIN=INSTITUTE")
-
-See [MetaLib documentation at EL Commons](http://www.exlibrisgroup.org/display/MetaLibOI/source_locate) for more information on the X-Server call used and the syntax used in query (locate_command).
-
-## MetaLib CKB Harvest Specific Settings
-
-MetaLib CKB harvest is actually "fetch export files and import them". MetaLib export files are fetched according to their time stamps and processed in RecordManager.
-
-Setting          | Description
-:----------------|:----------------
-type             | Only valid value is metalib_export. This tells RecordManager to harvest MetaLib export files via HTTP.
-url              | HTTP address of the export directory on the MetaLib server. Remember to include trailing slash.
-filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
-fileSuffix       | File name suffix used to distinquish the files to be processed from any other export files
-
-The MetaLib export harvest requires that a MetaLib export be scheduled to run on the MetaLib server and the results exposed via Apache. See [Harvesting MetaLib CKB Export](Harvesting MetaLib CKB Export) for information on how to set up the MetaLib side.
-
 ## SFX KB Harvest Specific Settings
 
 SFX KB harvest is actually "fetch export files and import them". SFX export files are fetched according to their time stamps and processed in RecordManager.
@@ -148,3 +121,17 @@ url              | HTTP address of the export directory on the SFX server
 filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
 
 The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
+
+## III Sierra REST API Specific Settings
+
+Setting          | Description
+:----------------|:----------------
+type             | Only valid value is sierra. This tells RecordManager to harvest Sierra records using the Sierra REST API.
+url              | Base address of the REST API without the version. E.g. url = https://sandbox.iii.com/iii/sierra-api
+sierraApiKey     | API key for the REST API
+sierraApiSecret  | API secret for the REST API
+batchSize        | Number of records to request in a single response. A higher number means less requests, but the Sierra API may choke with too high numbers and never return the results. Default is 100. 
+suppressedBibCode3 | BIB codes to suppress (RecordManager will process these like they were deleted records)
+suppressedRecords | Whether to request only suppressed or non-suppressed records. Normally not needed as it's important to fetch both and let RecordManager filter the results.
+
+
