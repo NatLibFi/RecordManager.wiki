@@ -4,7 +4,7 @@ RecordManager directory structure is comprised of the base directory and a few s
 
 <table>
   <tr>
-    <td>classes</td>
+    <td>src</td>
     <td>The PHP classes including drivers for different record formats</td>
   </tr>
   <tr>
@@ -14,6 +14,10 @@ RecordManager directory structure is comprised of the base directory and a few s
   <tr>
     <td>dbscripts</td>
     <td>Database structure initialization scripts</td>
+  </tr>
+  <tr>
+    <td>mappings</td>
+    <td>Field value mapping files</td>
   </tr>
   <tr>
     <td>transformations</td>
