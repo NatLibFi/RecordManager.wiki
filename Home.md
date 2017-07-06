@@ -22,12 +22,12 @@ See the accompanying README.md file for short installation instructions.
 
 # Getting Records into RecordManager
 
-There are currently four different ways to get records into RecordManager's Mongo database:
+There are currently the following ways to get records into RecordManager's Mongo database:
 
 1. OAI-PMH harvesting
-2. Direct file load
-3. [MetaLib IRD harvesting](wiki/Harvesting-MetaLib-IRDs)
-4. [SFX export harvesting](wiki/Harvesting-SFX-Objects)
+2. Direct file import
+3. [SFX export harvesting](wiki/Harvesting-SFX-Objects)
+4. Harvesting via the Innovative Sierra REST API
 
 The normal ways to get data in are OAI-PMH and loading files. The [configuration page](wiki/Configuration) explains all the related settings, and there are also multiple sample configurations in conf/datasources.ini.sample.
 
