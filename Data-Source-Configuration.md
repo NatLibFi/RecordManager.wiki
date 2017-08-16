@@ -14,6 +14,7 @@ format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
 preTransformation | Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)
 recordSplitter   | Optional XSL transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See transformations/EadSplit.xsl for an example of an XSL transformation. Specify only the .xsl file name without path.
 recordSplitterClass | Optional PHP class used to split records in import or OAI-PMH harvest (just the name of the class including the namespace). See "\RecordManager\Base\Splitter\Ead" for an example implementation of a splitter.
+recordSplitterParams | Optional splitter parameters to customize its behavior. Available parameters depend on the splitter used. See the table below for description of the parameters.
 normalization    | Optional XSL Transformation to be applied to each record. Points to a properties file in transformations directory (enter only the file name, no path). The properties file further defines the actual XSL transformation and any PHP-based helper functions or classes used in the transformation.
 solrTransformation | XSL Transformation to be used when converting a record for import to Solr. Must be specified if the record driver does not provide a usable toSolrArray method. Points to a properties file in transformations directory.
 dedup            | Whether this data source needs deduplication (true/false, defaults to false)
@@ -67,6 +68,12 @@ categoriesIn650=true | Marc: Whether 650 field contains categories (typically MA
 subBuilding=true    | Marc : Whether 852c is indexed in building_sub_str_mv (default is false)
 splitTitles=true    | Lido: Try to split a long title to a title and a description (default is false)
 
+### Possible Settings for recordSplitterParams
+
+Setting          | Description
+:----------------|:----------------
+prependParentTitleWithUnitId=true | Ead: Prepend the unit id to the parent title (default is false)
+nonInheritedFields=tag,tag2,tag3 | Ead: List of elements that should not be inherited by child records
 
 ### Mapping Files
 
