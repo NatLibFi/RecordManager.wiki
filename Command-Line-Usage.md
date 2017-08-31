@@ -59,11 +59,11 @@ optimizesolr | Optimize the Solr index. Do not use unless you know what you're d
 count        | Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.
 checkdedup   | Check dedup records and verify they are correct (no dangling references etc.)
 comparesolr  | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
-dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr. Use with --dumpprefix to define a file name prefix and/or directory for the dump files (see below). This can be useful e.g. when testing different Solr configurations and the exact same index content is needed. See below for an example command to upload the dump files to Solr. 
+dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr. Use with --dumpprefix to define a file name prefix and/or directory for the dump files (see below). This can be useful e.g. when testing different Solr configurations and the exact same index content is needed. See below for an example command to upload the dump files to Solr.
 purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
 markdedup    | Mark all records for deduplication. Just like deduplicate with --all parameter, but doesn't actually start the deduplication process. Useful for situations where deduplication is scheduled to run regularly and some records just need to be queued for deduplication.
 
-Parameters: 
+Parameters:
 
 Name         | Description
 :------------|:-----------
@@ -116,7 +116,7 @@ dedupid=...  | deduped = Add dedup id's to records that have duplicates
 ###xpath parameter Examples
 
 To export MARC records that have a 740 field:
-        
+
     php export.php --file=- --xpath=//datafield[@tag='740']
 
 
