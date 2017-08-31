@@ -59,7 +59,7 @@ optimizesolr | Optimize the Solr index. Do not use unless you know what you're d
 count        | Count the number of distinct occurrences of a string in a Solr field. Specify the field to count with the --field parameter. You can also specify --mapped so that the counting process runs the records through any mapping procedures.
 checkdedup   | Check dedup records and verify they are correct (no dangling references etc.)
 comparesolr  | Like updatesolr, but instead of updating the index, compare the records to be updated to what already is in the index and report all differences. Useful for verifying changes when a record driver, mapping or transformation has been changed.
-dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr.
+dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr. Use with --dumpprefix to define a file name prefix and/or directory for the dump files (see below). This can be useful e.g. when testing different Solr configurations and the exact same index content is needed. See below for an example command to upload the dump files to Solr. 
 purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
 markdedup    | Mark all records for deduplication. Just like deduplicate with --all parameter, but doesn't actually start the deduplication process. Useful for situations where deduplication is scheduled to run regularly and some records just need to be queued for deduplication.
 
@@ -69,7 +69,7 @@ Name         | Description
 :------------|:-----------
 source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.
 all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing.
-               markdedup: Mark all records for deduplication.
+             | markdedup: Mark all records for deduplication.
              | updatesolr: Import all records regardless of last update date
 from         | updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). *Note: record timestamps are stored in UTC time zone.*
 single       | deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
@@ -81,8 +81,13 @@ force        | deletesolr: force data source deletion even when deduplication is
 config.section.name=value | Temporarily override a configuration setting
 lockfile     | If specified, RecordManager will use the lock file to avoid running multiple tasks in parallel. Useful when e.g. index updates are scheduled regularly, and there's no certainty that the previous update is completed before the next one is scheduled.
 comparelog   | comparesolr: A log file to use when comparing records with the ones in Solr
-dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files
+dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files. E.g. --dumpprefix=dump/solr would create files dump/solr-1.json, dump/solr-2.json etc.
 daystokeep   | purgedeleted: How many last days of deleted records to keep (just to be safe)
+
+An example command for uploading dump files created with --func=dumpsolr --dumpprefix=dump/solr (8 parallel requests by default, change the -P parameter to modify):
+
+    ls -1tr dump/solr*.json | xargs -P 8 -n 1 -I"{}" sh -c 'echo "{}"; curl 'http://localhost:8983/solr/biblio/update' -H "Content-Type: application/json" --data-binary @"{}"'
+
 
 ## Export
 
