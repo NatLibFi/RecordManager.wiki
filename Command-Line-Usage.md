@@ -88,6 +88,9 @@ An example command for uploading dump files created with --func=dumpsolr --dumpp
 
     ls -1tr dump/solr*.json | xargs -P 8 -n 1 -I"{}" sh -c 'echo "{}"; curl 'http://localhost:8983/solr/biblio/update' -H "Content-Type: application/json" --data-binary @"{}"'
 
+Remember also to perform a commit as necessary to make the changes visible:
+
+    curl 'http://localhost:8983/solr/biblio/update?softCommit=true'
 
 ## Export
 
