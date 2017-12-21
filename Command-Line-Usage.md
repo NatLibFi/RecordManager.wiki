@@ -62,17 +62,18 @@ comparesolr  | Like updatesolr, but instead of updating the index, compare the r
 dumpsolr     | Like updatesolr, but dumps the Solr update requests to files instead of sending them to Solr. Use with --dumpprefix to define a file name prefix and/or directory for the dump files (see below). This can be useful e.g. when testing different Solr configurations and the exact same index content is needed. See below for an example command to upload the dump files to Solr.
 purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
 markdedup    | Mark all records for deduplication. Just like deduplicate with --all parameter, but doesn't actually start the deduplication process. Useful for situations where deduplication is scheduled to run regularly and some records just need to be queued for deduplication.
+markforupdate | Mark records of the given data source to be indexed in Solr (updates the timestamp of the records). Also --single can be used to mark a single record.
 
 Parameters:
 
 Name         | Description
 :------------|:-----------
-source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource and deletesolr). Multiple data sources can be specified as a comma-separated list.
+source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource, deletesolr, markdeleted and markforupdate). Multiple data sources can be specified as a comma-separated list.
 all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing.
 all          | markdedup: Mark all records for deduplication.
 all          | updatesolr: Import all records regardless of last update date
 from         | updatesolr: override the stored date of last Solr index update (any format that strtotime understands or yyyy-mm-dd to avoid any ambiguity). *Note: record timestamps are stored in UTC time zone.*
-single       | deduplicate, updatesolr, dump: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
+single       | deduplicate, updatesolr, dump, markforupdate: Process only a single record, useful for testing. Include prefix in the ID (e.g. --single=samplesource.123)
 verbose      | Print verbose output (for debugging purposes)
 nocommit     | updatesolr: Do not ask Solr to commit changes at the end (useful especially for debugging purposes as commit takes some time)
 field        | count: Field to analyze with the count function
@@ -83,6 +84,7 @@ lockfile     | If specified, RecordManager will use the lock file to avoid runni
 comparelog   | comparesolr: A log file to use when comparing records with the ones in Solr
 dumpprefix   | dumpsolr: File name prefix (may include a path) to be used when dumping Solr update requests to files. E.g. --dumpprefix=dump/solr would create files dump/solr-1.json, dump/solr-2.json etc.
 daystokeep   | purgedeleted: How many last days of deleted records to keep (just to be safe)
+dateperserver | updatesolr: Track last Solr update timestamp per server url. Useful if the same RecordManager instance is used to update multiple Solr indexes.
 
 An example command for uploading dump files created with --func=dumpsolr --dumpprefix=dump/solr (8 parallel requests by default, change the -P parameter to modify):
 
