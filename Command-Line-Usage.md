@@ -68,7 +68,7 @@ Parameters:
 
 Name         | Description
 :------------|:-----------
-source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource, deletesolr, markdeleted and markforupdate). Multiple data sources can be specified as a comma-separated list.
+source       | The data source id (section name or idPrefix in datasources.ini) if processing is to be run for a single data source only (mandatory for deletesource, deletesolr, markdeleted and markforupdate). Multiple data sources can be specified as a comma-separated list. updatesolr supports also exclusion rules prefixed with a minus sign. Exclusion rules may be data source names or regular expressions. Regular expressions are enclosed in slashes, e.g. `--source=-/^lib1.*/`
 all          | deduplicate: Run deduplication for all records regardless of whether they are marked as waiting for processing.
 all          | markdedup: Mark all records for deduplication.
 all          | updatesolr: Import all records regardless of last update date
