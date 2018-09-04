@@ -68,6 +68,8 @@ projectIdIn960   | Marc: 960 field contains a project id. Default is false.
 categoriesIn650  | Marc: Whether 650 field contains categories (typically MARC records from MetaLib). Default is false.
 subBuilding      | Marc : Whether 852c is indexed in building_sub_str_mv. Default is false.
 splitTitles      | Lido: Try to split a long title to a title and a description. Default is false.
+kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
+kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
 
 ### Possible Settings for recordSplitterParams
 
