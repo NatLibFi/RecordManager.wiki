@@ -110,7 +110,7 @@ This means that for a hierarchical field the first mapping is used for the first
 
 Setting          | Description
 :----------------|:----------------
-url              | OAI-PMH provider base URL
+url              | OAI-PMH provider base URL. Note that by default RecordManager does not follow HTTP 302 redirects, so make sure to use https to access a secure server. See also [HTTP Settings](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#http) for more settings to control the HTTP client.
 set              | Identifier of a set to harvest (normally found in the setSpec tag of an OAI-PMH ListSets response).  Omit this setting to harvest all records.
 metadataPrefix   | Format to harvest. The default is oai_dc.
 idSearch[]       |
