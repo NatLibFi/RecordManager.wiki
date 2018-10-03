@@ -30,7 +30,7 @@ The HTTP section contains settings that are passed to the HTTP Client used for h
 Setting          | Description
 :----------------|:----------------
 follow_redirects | Whether to follow 302 redirects. By default RecordManager does not follow redirects to avoid potentially an extra round-trip with each request.
-adapter          | HTTP adapter to use. By default a socket adapter is used, but e.g. "\HTTP_Request2_Adapter_Curl" is a good alternative and might be required in some cases to handle e.g. hairy SSL certificate issues.
+adapter          | HTTP adapter to use. By default a socket adapter is used, but e.g. "HTTP_Request2_Adapter_Curl" is a good alternative and might be required in some cases to handle e.g. hairy SSL certificate issues.
 
 ## Mongo
 
