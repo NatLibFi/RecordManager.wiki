@@ -56,7 +56,7 @@ splitTitles      | Lido: Split titles at the end of the first sentence. Some heu
 holdingsInBuilding | Marc: Whether to include holdings locations (852b) in building field. Default is true.
 idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
 003InLinkingID   | Marc: Whether links from component parts to the host records include 003 field. Default is false.
-subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b used.
+subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b is used.
 
 There are further parameters specific to Finna record drivers, and they are documented below for completeness, but the Finna drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
@@ -66,7 +66,7 @@ institutionInBuilding | Lido: Add institution information into building field. D
 collectionInBuilding  | Lido: Add collection information into building field. Default is false.
 projectIdIn960   | Marc: 960 field contains a project id. Default is false.
 categoriesIn650  | Marc: Whether 650 field contains categories (typically MARC records from MetaLib). Default is false.
-subBuilding      | Marc : Whether 852c is indexed in building_sub_str_mv. Default is false.
+subBuilding      | Marc: Subfield code of field 852 to be indexed in building_sub_str_mv or true for 'c'. Default is false.
 splitTitles      | Lido: Try to split a long title to a title and a description. Default is false.
 kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
 kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
