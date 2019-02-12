@@ -70,6 +70,7 @@ subBuilding      | Marc: Subfield code of field 852 to be indexed in building_su
 splitTitles      | Lido: Try to split a long title to a title and a description. Default is false.
 kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
 kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
+itemSubLocationInBuilding | Marc: Which subfield from 952 is used as a sub-location code. Default is empty, which means that whatever there may be in subLocationInBuilding (see above) is used. Useful when the subfield is different in 952 from the one in 852.
 
 ### Possible Settings for recordSplitterParams
 
