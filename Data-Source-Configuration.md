@@ -1,6 +1,13 @@
 # Data Source Settings
 
-Data Source settings are further divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. All data source settings always belong to a section that identifies the data source. The section name is is used as the "source" parameter in the command line programs.
+Data sources are defined in conf/datasources.ini. All data source settings always belong to a section that identifies the data source. The section name is is used as the "source" parameter in the command line programs as well as the prefix for record IDs unless a different idPrefix is defined. The settings for a data source include format, harvesting source, import settings, transformations etc. Typically a source corresponds to a library catalog or an institutional repository, but it could just be almost anything as long as the following rules apply:
+
+* All records are in a single format
+* All records come from a single harvesting source
+* All the other settings also apply to the whole set of records
+* The records don't need to be deduplicated among themselves
+
+Data Source settings are divided into two categories. The first category of settings is used for all data sources, and the second one is specific to OAI-PMH harvesting. 
 
 ## Common Settings
 
