@@ -1,6 +1,6 @@
 # RecordManager Usage
 
-Here are some basic instructions for using RecordManager. See [Command-Line Reference](Command-Line) for full documentation on the command-line programs.
+Here are some basic instructions for using RecordManager. See [Command-Line Reference](Command-Line Usage) for full documentation on the command-line programs.
 
 ## General Workflow
 
