@@ -1,5 +1,7 @@
 See the [Configuration](Configuration#sfx-kb-harvest-specific-settings) page for information on the configuration parameters related to SFX harvesting. 
 
+Note that the SFX harvesting method is completely separate from the normal generic file import.
+
 The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. Here is a sample configuration that could be used on the SFX Server:
 
     <Location /export>
