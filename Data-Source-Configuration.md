@@ -8,8 +8,8 @@ Setting          | Description
 :----------------|:----------------
 idPrefix         | By default the section name in datasources.ini is used as an identifier prefix for the institution. idPrefix can be used to override this e.g. in case multiple OAI-PMH sets need to be harvested from the same data source (which requires multiple uniquely named sections in datasources.ini).
 institution      | The institution code mapped to the data source. Used e.g. to fill an organization field in the Solr index.
-recordXPath      | An xpath expression used when loading records from a file to identify a single record (e.g. //record)
-oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. ../../header/identifier).
+recordXPath      | An xpath expression used when loading records from a file to identify a single record (default is "//record")
+oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. "../../header/identifier").
 format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
 preTransformation | Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)
 recordSplitter   | Optional XSL transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See transformations/EadSplit.xsl for an example of an XSL transformation. Specify only the .xsl file name without path.
