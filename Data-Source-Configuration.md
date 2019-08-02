@@ -74,6 +74,7 @@ collectionInBuilding  | Lido: Add collection information into building field. De
 projectIdIn960   | Marc: 960 field contains a project id. Default is false.
 categoriesIn650  | Marc: Whether 650 field contains categories (typically MARC records from MetaLib). Default is false.
 subBuilding      | Marc: Subfield code of field 852 to be indexed in building_sub_str_mv or true for 'c'. Default is false.
+itemSubBuilding  | Marc: Subfield code of field 952 to be indexed in building_sub_str_mv. Default is the value of subBuilding.
 splitTitles      | Lido: Try to split a long title to a title and a description. Default is false.
 kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
 kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
