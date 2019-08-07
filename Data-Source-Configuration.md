@@ -79,7 +79,7 @@ splitTitles      | Lido: Try to split a long title to a title and a description.
 kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
 kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
 itemSubLocationInBuilding | Marc: Which subfield from 952 is used as a sub-location code. Default is empty, which means that whatever there may be in subLocationInBuilding (see above) is used. Useful when the subfield is different in 952 from the one in 852.
-collectionFields | Marc: Which fields are stored in the collection field (e.g. 852g). Default is none.
+collectionFields | Marc: Colon-separated list of fields that are stored in the collection field (e.g. 852g:9528). Default is none.
 
 ### Possible Settings for recordSplitterParams
 
