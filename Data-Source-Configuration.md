@@ -154,4 +154,9 @@ batchSize        | Number of records to request in a single response. A higher n
 suppressedBibCode3 | BIB codes to suppress (RecordManager will process these like they were deleted records)
 suppressedRecords | Whether to request only suppressed or non-suppressed records. Normally not needed as it's important to fetch both and let RecordManager filter the results.
 
+## OAI-PMH Provider Specific Settings
 
+Setting          | Description
+:----------------|:----------------
+transformation_to_{format} | XSL Transformation used to convert records from the original format to the requested format. E.g. if records are stored in MARC format, `transformation_to_ese = marc2ese.properties` could be used to transform the MARC records to ESE format.
+ignoreOaiIdInProvider      | Instructs the OAI-PMH provider to ignore any existing OAI identifier received from an upstream repository. Useful when there's need to provide new identifiers e.g. when the source repository provided bad identifiers or a record splitter was used to split a single source record to multiple records.
