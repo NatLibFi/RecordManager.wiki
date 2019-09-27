@@ -26,7 +26,7 @@ normalization    | Optional XSL Transformation to be applied to each record. Poi
 solrTransformation | XSL Transformation to be used when converting a record for import to Solr. Must be specified if the record driver does not provide a usable toSolrArray method. Points to a properties file in transformations directory.
 dedup            | Whether this data source needs deduplication (true/false, defaults to false)
 keepMissingHierarchyMembers | Whether members of a hierarchical record not present in an imported or harvested records are kept and not deleted (true/false, defaults to false). Normally it is assumed that an imported hierarchical record contains all the child records, and those not present anymore need to be deleted, but if a record hierarchy is imported in multiple parts, this setting can be enabled to keep the previously imported parts intact. The downside is that another way to handle any deletions (e.g. OAI-PMH harvest with the [[reharvest|Command-Line#harvest]] parameter) is needed.
-componentParts | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
+componentParts   | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
 indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
 indexUnprefixedIds | By default all records are indexed with their IDs prefixed with the source (e.g. record '123' from source 'test' becomes 'test.123'). Setting this to true will index record IDs without the source prefix.
 {field}_mapping[,regexp] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
@@ -35,6 +35,7 @@ addInstitutionToBuildingBeforeMapping | Whether the institution conversion above
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
 driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`. See below for available driver parameters.
 enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
+suppressOnField[field] | Filters that allow records to be suppressed based on the Solr field contents (before applying any mappings). The setting may contain multiple values separated with a pipe character, or a regular expression surrounded by slashes. Examples: `suppressOnField[building] = "Closed\|Process"` or `suppressOnField[institution] = "/[Ii]naccessible/"`.
 
 ### Possible Settings for componentParts
 
