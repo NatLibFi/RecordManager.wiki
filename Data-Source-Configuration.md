@@ -35,7 +35,7 @@ addInstitutionToBuildingBeforeMapping | Whether the institution conversion above
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
 driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding:true"`. See below for available driver parameters.
 enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
-suppressOnField[field] | Filters that allow records to be suppressed based on the Solr field contents (before applying any mappings). The setting may contain multiple values separated with a pipe character, or a regular expression surrounded by slashes. Examples: `suppressOnField[building] = "Closed\|Process"` or `suppressOnField[institution] = "/[Ii]naccessible/"`.
+suppressOnField[field] | Filters that allow records to be suppressed based on the Solr field contents (before applying any mappings). The setting may contain multiple values separated with a pipe character, or a regular expression surrounded by slashes. Examples: `suppressOnField[building] = "Closed\|Process"` or `suppressOnField[institution] = "/[Ii]naccessible/"`. Note that the data the data source needs to be reharvested or renormalized ('php manager.php --func=renormalize --source=xyz`) for changes to take effect.
 
 ### Possible Settings for componentParts
 
