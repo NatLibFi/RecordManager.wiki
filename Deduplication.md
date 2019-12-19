@@ -1,7 +1,7 @@
 RecordManager uses a custom algorithm for deduplication. The algorithm is based on decisions. 
 Deduplication will process, one by one, all records that are marked as needing update. The deduplication process will find a single duplicate for each processed record. If a duplicate is found, it is also marked as processed. When all records are processed, their duplicates will be found incrementally.
 
-Deduplicated records are marked with the same dedup id in the Mongo database. The old method of indexing these records in Solr was to index the dedup id and use Solr's field collapsing to deduplicate the results on the fly. This had some scalability issues, so the new method is to index all the deduplicated records while also creating a merged record for searching. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind 2.3 (see https://vufind.org/wiki/deduplication). For VuFind 1, see the _process method in http://github.com/KDK-Alli/NDL-VuFind/blob/master/web/sys/Solr.php for our implementation of this.
+Deduplicated records are marked with the same dedup id in the Mongo database. The old method of indexing these records in Solr was to index the dedup id and use Solr's field collapsing to deduplicate the results on the fly. This had some scalability issues, so the new method is to index all the deduplicated records while also creating a merged record for searching. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind (see https://vufind.org/wiki/deduplication).
 
 ## Deduplication Algorithm
 
@@ -42,6 +42,9 @@ Keys for title-based search for deduplication candidates are created as follows:
 3. If the word is at least 4 characters long, count it as a word
 4. Repeat until there are three words or the resulting string exceeds 25 characters
 5. Normalize the string
+6. Append normalized first word of author's name
+
+A title key won't be created if the record doesn't have an author.
 
 ### Author matching
 
