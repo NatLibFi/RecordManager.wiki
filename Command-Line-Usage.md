@@ -63,6 +63,7 @@ dumpsolr     | Like updatesolr, but dumps the Solr update requests to files inst
 purgedeleted | Purge deleted records from the database. Deleted records are normally kept in the database so that deletions can be sent to Solr properly. A large number of them may accumulate during operation, so purging them may improve performance. Make sure that any Solr index is up to date before purging deleted records.
 markdedup    | Mark all records for deduplication. Just like deduplicate with --all parameter, but doesn't actually start the deduplication process. Useful for situations where deduplication is scheduled to run regularly and some records just need to be queued for deduplication.
 markforupdate | Mark records of the given data source to be indexed in Solr (updates the timestamp of the records). Also --single can be used to mark a single record.
+checksolr     | Check the Solr index for orphaned records that no longer exist in RecordManager or are marked deleted.
 
 Parameters:
 
