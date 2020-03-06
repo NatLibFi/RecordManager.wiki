@@ -64,7 +64,8 @@ splitTitles      | Lido: Split titles at the end of the first sentence. Some heu
 holdingsInBuilding | Marc: Whether to include holdings locations (852b) in building field. Default is true.
 idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
 003InLinkingID   | Marc: Whether links from component parts to the host records include 003 field. Default is false.
-subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b is used.
+subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b is used. DEPRECATED, use buildingFields instead.
+buildingFields   | Marc: Colon-separated list of fields that are stored in the building field with first subfield code indicating the main location and second the sub-location (e.g. 852bc:952bc). If specified, overrides holdingsInBuilding and subLocationInBuilding. Default is to use field 852b for main location and subfield specified in subLocationInBuilding, if any, for the sublocation.
 
 There are further parameters specific to Finna record drivers, and they are documented below for completeness, but the Finna drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
@@ -80,8 +81,9 @@ splitTitles      | Lido: Try to split a long title to a title and a description.
 kohaNormalization | Koha-specific normalization for converting item fields (952) to holdings. Default is false.
 almaNormalization | Alma-specific normalization for converting item fields (952) to holdings. Default is false. See https://www.kiwi.fi/display/Finna/Alman+metadatan+julkaisu+OAI-PMH%3Alla+Finnaa+varten for the enrichment settings used in Alma.
 kohaUseHomeBranch | Whether to use home branch instead of holding branch of items when kohaNormalization is used. Default is false.
-itemSubLocationInBuilding | Marc: Which subfield from 952 is used as a sub-location code. Default is empty, which means that whatever there may be in subLocationInBuilding (see above) is used. Useful when the subfield is different in 952 from the one in 852.
+itemSubLocationInBuilding | Marc: Which subfield from 952 is used as a sub-location code. Default is empty, which means that whatever there may be in subLocationInBuilding (see above) is used. Useful when the subfield is different in 952 from the one in 852. DEPRECATED, use buildingFields instead.
 collectionFields | Marc: Colon-separated list of fields that are stored in the collection field (e.g. 852g:9528). Default is none.
+buildingFields   | Marc: Like the generic buildingFields setting, but default is to use fields 852b and 952b for main location and subLocationInBuilding and itemSubLocationInBuilding for the sublocation. If specified, overrides holdingsInBuilding, subLocationInBuilding and itemSubLocationInBuilding.
 
 ### Possible Settings for recordSplitterParams
 
