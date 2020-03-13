@@ -66,6 +66,8 @@ idIn999          | Marc: Whether the real record ID is in 999c field (Koha style
 003InLinkingID   | Marc: Whether links from component parts to the host records include 003 field. Default is false.
 subLocationInBuilding | Marc: Which subfield from 852, if any, is used as a sub-location code. Since subfield b is normally used for building, this could be set to c to add it too. Default is empty, so no other subfield than b is used. DEPRECATED, use buildingFields instead.
 buildingFields   | Marc: Colon-separated list of fields that are stored in the building field with first subfield code indicating the main location and second the sub-location (e.g. 852bc:952bc). If specified, overrides holdingsInBuilding and subLocationInBuilding. Default is to use field 852b for main location and subfield specified in subLocationInBuilding, if any, for the sublocation.
+fullTextXPaths | Dc, Qdc: XPath or array of XPaths where to find full text. Example: `driverParams[] = "fullTextXPaths = \"//description\""`
+fullTextUrlXPaths | Dc, Qdc: XPath or array of XPaths where to find full text URLs. Example: `driverParams[] = "fullTextUrlXPaths = \"//file[@bundle='TEXT']/@href\""`
 
 There are further parameters specific to Finna record drivers, and they are documented below for completeness, but the Finna drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
