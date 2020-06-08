@@ -18,7 +18,7 @@ institution      | The institution code mapped to the data source. Used e.g. to 
 recordXPath      | An xpath expression used when loading records from a file to identify a single record (default is "//record")
 oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. "../../header/identifier").
 format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
-preTransformation | Optional transformation to be applied to files to be imported (just the name of the xsl file in transformations directory, e.g. to strip namespaces)
+preTransformation[] | Optional transformations to be applied to files to be imported (just the names of the xsl files, one per one, in transformations directory, e.g. to strip namespaces)
 recordSplitter   | Optional XSL transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See transformations/EadSplit.xsl for an example of an XSL transformation. Specify only the .xsl file name without path.
 recordSplitterClass | Optional PHP class used to split records in import or OAI-PMH harvest (just the name of the class including the namespace). See "\RecordManager\Base\Splitter\Ead" for an example implementation of a splitter.
 recordSplitterParams[] | Optional splitter parameters to customize its behavior. Available parameters depend on the splitter used. See the table below for description of the parameters.
@@ -134,7 +134,7 @@ idReplace[]      | Can be used to manipulate record ID's with regular expression
 dateGranularity  | dateGranularity is the granularity used by the server for representing dates. This may be "YYYY-MM-DDThh:mm:ssZ," "YYYY-MM-DD" or "auto" (to query the server for details). The default is "auto."
 verbose          | Can be set to true in order to log more detailed output while harvesting; this may be useful for troubleshooting purposes, but it defaults to false.
 debugLog         | Can be set to a file where all the OAI-PMH requests and responses are written. There is also a splitlog.php utility that can be used to split the responses from the debug log so that they can be reloaded with the import program. This is especially useful when testing record splitters.
-oaipmhTransformation | An XSL transformation that is applied to OAI-PMH responses before they are processed (just the name of the xsl file in the transformations directory, e.g. to strip namespaces).
+oaipmhTransformation[] | XSL transformations that are applied to OAI-PMH responses before they are processed (just the names of the xsl files, one per line, in the transformations directory, e.g. to strip namespaces).
 
 ## SFX KB Harvest Specific Settings
 
