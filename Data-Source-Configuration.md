@@ -29,7 +29,7 @@ keepMissingHierarchyMembers | Whether members of a hierarchical record not prese
 componentParts   | How component parts, if any, are handled in the data source during load to Solr. See the table below for possible values.
 indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
 indexUnprefixedIds | By default all records are indexed with their IDs prefixed with the source (e.g. record '123' from source 'test' becomes 'test.123'). Setting this to true will index record IDs without the source prefix.
-{field}_mapping[,regexp] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
+{field}_mapping[,regexp|,regexp-multi] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
 institutionInBuilding | How institution is converted to building field. See below for possible values.
 addInstitutionToBuildingBeforeMapping | Whether the institution conversion above is done before the mapping files are processed. Defaults to false, which means that building field is prefixed with the institution _after_ any mapping files are processed.
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
@@ -107,7 +107,12 @@ There are a couple of special mapping strings that can be used to provide defaul
     ; A default for a multivalued field where no original value exists
     ##emptyarray = xyz
 
-It is also possible to use mapping files with regular expressions by adding `,regexp` after the mapping file name. With regexp files, the left-hand side is used as a regexp pattern and the right hand side as the replacement for strings that match the pattern. The expressions are tested one by one and the process ends when a match is found. Slashes must not be escaped in the pattern. In replacement $1 .. $9 can be used to denote a match in the pattern. An example:
+A single value can be mapped to multiple values by appending [] to the key:
+
+    single[] = first
+    single[] = second
+
+It is also possible to use mapping files with regular expressions by adding `,regexp` or `,regexp-multi` after the mapping file name. With regexp files, the left-hand side is used as a regexp pattern and the right hand side as the replacement for strings that match the pattern. The expressions are tested one by one. For `,regexp` the process ends when a match is found. For `,regexp-multi` all matches are returned. Slashes must not be escaped in the pattern. In replacement $1 .. $9 can be used to denote a match in the pattern. An example:
 
     ; Remove a number from the beginning
     \d+(.*) = $1
