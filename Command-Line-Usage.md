@@ -42,7 +42,7 @@ lockfile     | If specified, RecordManager will use the lock file to avoid runni
 
 The management program can be used to run renormalization, deduplication and Solr update process.
 
-Command to run: `php manage.php --func=...`
+Command to run: `php manage.php --func=... [function-specific parameters, see below]`
 
 Functions (using the --func parameter):
 
