@@ -1,6 +1,8 @@
 # RecordManager Usage
 
-Here are some basic instructions for using RecordManager. See [Command-Line Reference](Command-Line-Usage) for full documentation on the command-line programs.
+Here are some basic instructions for using RecordManager. 
+
+See [Command-Line Reference](Command-Line-Usage) for full documentation on the command-line programs and their parameters.
 
 ## General Workflow
 
@@ -34,6 +36,8 @@ It is also possible to renormalize a record or a data source if there was a prob
 or
 
     php manage.php --func=renormalize --single=source.recordid --verbose
+
+See [Command-Line Reference](Command-Line-Usage#management) for all available options.
 
 ## Examples
 
