@@ -19,6 +19,7 @@ recordXPath      | An xpath expression used when loading records from a file to 
 oaiIDXPath       | An xpath expression used when loading records from a file to find record's OAI ID, if it's present in the file (typically when importing a file containing an OAI-PMH listRecords response). Relative to recordXPath (e.g. "../../header/identifier").
 format           | Record format in RecordManager (e.g. dc, ead, lido or marc)
 preTransformation[] | Optional transformations to be applied to files to be imported (just the names of the xsl files, one per one, in transformations directory, e.g. to strip namespaces)
+reParseTransformed | Whether to re-parse transformation results (true/false, defaults to false). This may be required in a transformation chain in case a transformation adds new elements by outputting un-encoded text.
 recordSplitter   | Optional XSL transformation used to split records in import or OAI-PMH harvest (just the name of the xsl file in transformations directory). See transformations/EadSplit.xsl for an example of an XSL transformation. Specify only the .xsl file name without path.
 recordSplitterClass | Optional PHP class used to split records in import or OAI-PMH harvest (just the name of the class including the namespace). See "\RecordManager\Base\Splitter\Ead" for an example implementation of a splitter.
 recordSplitterParams[] | Optional splitter parameters to customize its behavior. Available parameters depend on the splitter used. See the table below for description of the parameters.
