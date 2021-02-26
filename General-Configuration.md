@@ -67,6 +67,8 @@ merge_records    | If true, a merged record is created for duplicate records. Th
 merged_fields    | A comma-separated list of multivalued fields to be added to the merged records. Default contains normal VuFind multivalued fields. There is one special case, "author=author2": if two records to be merged have different value in author field, the other one is copied to author2 since author is a single-valued field.
 single_fields    | A comma-separated list of single-valued fields to be added to the merged records. Default contains normal VuFind single-valued fields apart from fullrecord. For single-valued fields only the first occurrence is taken.
 suffixed_merged_fields | A comma-separated list of merged fields to which the data source id is appended. Default is empty.
+copy_from_merged_record | A comma-separated list of fields that are copied from a dedup record to all member records. Default is empty.
+copy_from_parent_record | A comma-separated list of fields that are copied from a parent record (host record) to all child records (component parts). Default is empty.
 ignore_in_comparison | A comma-separated list of fields that are ignored in comparesolr function (typically fields that are created with Solr's copyField command or where stored="false").
 format_in_allfields | Whether the format (e.g. "Book") should be added to allfields. Default is false.
 unicode_normalization_form | Unicode normalization form to use. Valid values: NFC, NFD, NFKC and NFKD. See e.g. the [Wikipedia entry](http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization) for more information.
