@@ -88,6 +88,7 @@ kohaUseHomeBranch | Whether to use home branch instead of holding branch of item
 itemSubLocationInBuilding | Marc: Which subfield from 952 is used as a sub-location code. Default is empty, which means that whatever there may be in subLocationInBuilding (see above) is used. Useful when the subfield is different in 952 from the one in 852. DEPRECATED, use buildingFields instead.
 collectionFields | Marc: Colon-separated list of fields that are stored in the collection field (e.g. 852g:9528). Default is none.
 buildingFields   | Marc: Like the generic buildingFields setting, but default is to use fields 852b and 952b for main location and subLocationInBuilding and itemSubLocationInBuilding for the sublocation. If specified, overrides holdingsInBuilding, subLocationInBuilding and itemSubLocationInBuilding.
+signumLabel      | EAD3: unit id label that defines the id used for subtitle.
 
 ### Possible Settings for recordSplitterParams
 
