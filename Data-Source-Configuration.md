@@ -31,7 +31,7 @@ componentParts   | How component parts, if any, are handled in the data source d
 indexMergedParts | Whether to index merged component parts also separately with hidden_component_boolean field set to true. Defaults to true.
 indexUnprefixedIds | By default all records are indexed with their IDs prefixed with the source or idPrefix (e.g. record '123' from source 'test' becomes 'test.123'). Setting this to true will index record IDs without the source prefix.
 solrIdPrefix     | By default all records are indexed with their IDs prefixed with the source or idPrefix. This setting can be used to modify the prefix used when indexing records in Solr (but has no effect if indexUnprefixedIds above is specified). This allows two separate sources to be combined into one logical set in Solr, but care must be taken to avoid the identifiers from overlapping.
-{field}_mapping[,regexp|,regexp-multi] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
+{field}_mapping[,regexp\|,regexp-multi] | A mapping file in mappings directory to be used to map values of {field} when updating Solr index. Useful for e.g. mapping multiple location codes to one. See below for an explanation of mapping files. 
 institutionInBuilding | How institution is converted to building field. See below for possible values. See also addInstitutionToBuildingBeforeMapping.
 addInstitutionToBuildingBeforeMapping | Whether the institution conversion above is done before the mapping files are processed. Defaults to false, which means that building field is prefixed with the institution _after_ any mapping files are processed.
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
@@ -128,7 +128,7 @@ It is possible to define an array of files for handling different levels for hie
     building_mapping[] = building.map
     building_mapping[] = building_sub.map
 
-This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See NldMarcRecord::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
+This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See src/RecordManager/Finna/Record/Marc.php::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
 
 ## OAI-PMH Harvesting Specific Settings
 
