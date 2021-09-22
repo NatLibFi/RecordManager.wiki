@@ -109,6 +109,17 @@ There are a couple of special mapping strings that can be used to provide defaul
     ##empty = xyz
     ; A default for a multivalued field where no original value exists
     ##emptyarray = xyz
+    ; A default for singlevalued field when the field is empty after mapping
+    ##mappedempty = xyz
+    ; A default for multivalued field when the field is empty after mapping
+    ##mappedemptyarray = xyz
+
+The ##mappedempty and ##mappedemptyarray settings can be combined with an empty ##default to make it so that the value is applied only when the field contains a value but does not match any of the mapped values:
+
+    main = Main Library
+    branch = Branch Library
+    ##default =
+    ##mappedemptyarray = Location Unknown
 
 A single value can be mapped to multiple values by appending [] to the key:
 
