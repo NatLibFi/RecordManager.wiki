@@ -139,7 +139,7 @@ It is possible to define an array of files for handling different levels for hie
     building_mapping[] = building.map
     building_mapping[] = building_sub.map
 
-This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See src/RecordManager/Finna/Record/Marc.php::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
+This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See src/RecordManager/Base/Record/Marc.php::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
 
 ## OAI-PMH Harvesting Specific Settings
 
