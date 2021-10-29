@@ -1,6 +1,8 @@
 # Introduction
 
-RecordManager provides metadata management functionality that can be useful e.g. for getting data into the search index of a discovery service. It uses MongoDB or TokuMX as the database for storing and processing the metadata. Multiple record formats can be used with pluggable record drivers. RecordManager provides the following main functions:
+RecordManager provides metadata management functionality that can be useful e.g. for getting data into the search index of a discovery service. Out of box RecordManager supports [VuFind](https://vufind.org/). 
+
+RecordManager uses MongoDB or MySQL/MariaDB as the database for storing and processing the metadata. Multiple record formats can be used with pluggable record drivers. RecordManager provides the following main functions:
 
 * Harvest records using OAI-PMH protocol
 * Import records from files
@@ -47,4 +49,4 @@ See the [Command Line Reference](wiki/Command Line) for more information.
 
 # Additional Information
 
-Installing MongoDB on MAMP in Mac OS X: http://www.davidgolding.net/mongodb/installing-mongodb-on-mamp-1-9-5.html
+See the [Customizing RecordManager](wiki/Customizing-RecordManager) page for information on how to extend the functionality without having to modify the core Base module.
