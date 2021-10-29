@@ -32,6 +32,16 @@ Setting          | Description
 follow_redirects | Whether to follow 302 redirects. By default RecordManager does not follow redirects to avoid potentially an extra round-trip with each request.
 adapter          | HTTP adapter to use. By default a socket adapter is used, but e.g. "HTTP_Request2_Adapter_Curl" is a good alternative and might be required in some cases to handle e.g. hairy SSL certificate issues.
 
+
+## Database
+
+This section specifies the database engine to use. RecordManager currently supports MySQL/MariaDB and MongoDB. MongoDB is recommended for a large number (millions) of records. 
+
+Setting          | Description
+:----------------|:----------------
+backend          | Mongo or PDO (PDO is used for MySQL/MariaDB connection)
+
+
 ## Mongo
 
 This section specifies how to connect to the Mongo database.
@@ -43,6 +53,17 @@ database         | Mongo database to be used
 counts           | Whether to fetch counts from the Mongo database when processing records. Defaults to false because fetching counts can be slow in a large database, but setting this to true gives more feedback during operations.</td>
 connect_timeout  | Connection timeout in milliseconds. Default is 300 000 ms.
 socket_timeout   | Socket timeout in milliseconds. Might be needed if the default socket timeout of 300 000 ms doesn't allow some of the slower operations to complete. Please note that there's a possibility that this setting does not take effect, in which case the timeout can be included in the connection string, e.g. `url = "mongodb:///data/mongo/mongodb-27017.sock?sockettimeoutms=3000000"`
+
+
+## PDO
+
+This section specifies the MySQL/MariaDB connection parameters.
+
+Setting          | Description
+:----------------|:----------------
+connection       | Connection string (e.g. `"mysql:host=localhost;dbname=recman;charset=UTF8"`)
+username         | Database user name
+password         | Database user's password
 
 
 ## Solr
@@ -90,7 +111,9 @@ transformation_to_[format] | XSL transformation to be used for outputting record
 
 ## Record Classes
 
-These settings provide mappings between formats and the record classes used to process them. By default the class used is \RecordManager\Base\Record\[Format] where [Format] is the record format with first letter capitalized. The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc = "\RecordManager\Custom\Record\Marc"). An example of creating a custom record class that can override or add functionality to the original one can be found in src\RecordManager\Finna\Record\Ead.php.
+These settings provide mappings between formats and the record classes used to process them. By default the class used is \RecordManager\Base\Record\[Format] where [Format] is the record format with first letter capitalized. Custom modules may override the default classes.
+
+The section contains a list of key=value pairs, where key is the format and value is the class name (e.g. marc = "\RecordManager\Custom\Record\Marc"). Examples of creating a custom record class that can override or add functionality to the original one can be found in the [RecordManager-Finna](https://github.com/NatLibFi/RecordManager-Finna/blob/dev/src/RecordManager/Finna/Record/Ead3.php) repository.
 
 ## Default Mappings
 
@@ -100,11 +123,12 @@ This section defines default mapping files used for the specified fields unless 
 
 ## Log
 
-Setting          | Description
-:----------------|:----------------
-log_file         | File where RecordManager writes its log
-log_level        | The level of information written to the log file. It is recommended to keep this at least at level 2, and level 3 is also safe for production use, but level 4 might cause the log file size to increase rapidly. See table below for log levels.
-error_email      | An optional email address, or a comma-separated list of email addresses, where a message is sent if any fatal errors are encountered
+Setting             | Description
+:-------------------|:----------------
+log_file            | File where RecordManager writes its log
+log_level           | The level of information written to the log file. It is recommended to keep this at least at level 2, and level 3 is also safe for production use, but level 4 might cause the log file size to increase rapidly. See table below for log levels.
+error_email         | An optional email address, or a comma-separated list of email addresses, where a message is sent if any fatal errors are encountered
+store_message_level | Minimum log message level to store in the database. Stored messages can be sent periodically using the `./console logs:send` command.
 
 ### Log Levels
 
