@@ -1,5 +1,7 @@
 # Command Line Reference
 
+**N.B. This reference is for the 1.x version of RecordManager. Newer versions include a command reference with the ./console command as the entry point. While command names as some parameter names have changed, they still resemble the old functions.**
+
 All the command line programs should report their activities and end with a summary. If a program ends abruptly without an error or success message, see the PHP error log for any errors, or try to run the program with the `--verbose` parameter to see more verbose output on its activity.
 
 Configuration parameters can be changed on the fly with the `--config` switch, e.g.
