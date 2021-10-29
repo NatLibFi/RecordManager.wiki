@@ -10,9 +10,6 @@ The format setting in datasources.ini specifies the record driver to be used. Fo
 
     format = dc
 
-makes RecordManager use Dc class for the format. For customization it is recommended to create a record driver in your own namespace, e.g. \RecordManager\Custom\Record\Dc. This makes updating RecordManager easier. You can tell RecordManager to use it with the following config in recordmanager.ini:
+makes RecordManager use Dc class for the format. 
 
-    [Record Classes]
-    dc = "\RecordManager\Custom\Record\Dc"
-
-Note that the RecordManager will look up your class implementation based on the namespace. For the example above, the file would be src/RecordManager/Custom/Record/Dc.php.
+For customization it is recommended to create a [custom module](Customizing-RecordManager) and add the record driver in your own namespace, e.g. \RecordManager\Custom\Record\Dc. This makes updating RecordManager easier and provides a clear separation of your own extensions from the base code. Use the module configuration to specify the record drivers to use for each format. 
