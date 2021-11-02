@@ -73,6 +73,7 @@ buildingFields   | Marc: Colon-separated list of fields that are stored in the b
 fullTextXPaths | Dc, Qdc: XPath or array of XPaths where to find full text. Example: `driverParams[] = "fullTextXPaths = \"//description\""`
 fullTextUrlXPaths | Dc, Qdc: XPath or array of XPaths where to find full text URLs. Example: `driverParams[] = "fullTextUrlXPaths = \"//file[@bundle='TEXT']/@href\""`
 defaultDisplayLanguage | Qdc: Default display language to prefer if there are multiple entries with different languages to choose from.
+prependTitleWithSubtitle | Ead/Ead3: Whether to add subtitle in front of title. Valid values are false (never), true (always) and children (only for records that have a parent record)
 
 There are further parameters specific to Finna record drivers, and they are documented below for completeness, but the Finna drivers generally include functionality not useful for others or not compatible with the standard VuFind index.
 
