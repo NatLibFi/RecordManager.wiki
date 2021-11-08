@@ -25,7 +25,7 @@ or
 
 It is also possible to test updating Solr with a single record to see what's going in:
 
-    ./console records:update-index --single=source.record_id --verbose --no-commit
+    ./console solr:update-index --single=source.record_id --verbose --no-commit
     
 Use a value of the "_id" field in the database for "source.record_id". Verbose flag makes RecordManager display much more information on the screen, and no-commit avoids the final commit so that the script ends quickly, but the record may not be immediately visible in Solr.
 
