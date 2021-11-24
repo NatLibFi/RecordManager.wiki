@@ -74,7 +74,7 @@ fullTextXPaths | Dc, Qdc: XPath or array of XPaths where to find full text. Exam
 fullTextUrlXPaths | Dc, Qdc: XPath or array of XPaths where to find full text URLs. Example: `driverParams[] = "fullTextUrlXPaths = \"//file[@bundle='TEXT']/@href\""`
 defaultDisplayLanguage | Qdc: Default display language to prefer if there are multiple entries with different languages to choose from.
 prependTitleWithSubtitle | Ead/Ead3: Whether to add subtitle in front of title. Valid values are false (never), true (always) and children (only for records that have a parent record)
-useHILCC               | Marc: MAP Library of Congress call numbers (LCCN) to hierarchical categories as defined in [HILCC](https://www1.columbia.edu/sec/cu/libraries/bts/hilcc/). Note that you will need to copy other-license/mappings/LcCallNumberCategories.php to the mappings directory and make sure you use it in compliance to its [license terms](https://www1.columbia.edu/sec/cu/libraries/bts/hilcc/use.html). 
+useHILCC               | Marc: MAP Library of Congress call numbers (LCCN) to hierarchical categories as defined in [HILCC](https://www1.columbia.edu/sec/cu/libraries/bts/hilcc/). The categories are indexed in Solr field category_str_mv for faceting. Note that you will need to copy other-license/mappings/LcCallNumberCategories.php to the mappings directory and make sure you use it in compliance to its [license terms](https://www1.columbia.edu/sec/cu/libraries/bts/hilcc/use.html). 
 
 
 ### Possible Settings for recordSplitterParams
