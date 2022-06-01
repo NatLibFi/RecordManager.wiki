@@ -62,6 +62,7 @@ institution/source | Use institution and source id separated with a slash
 
 Setting          | Description
 :----------------|:----------------
+accessRestrictions | Overrides the access restrictions for records. Default is ''.
 splitTitles      | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field. Default is false.
 mergeTitleValues | Lido: Whether repeated appellationValue elements are merged into a single title. Default is true.
 mergeTitleSets   | Lido: Whether titleSet elements are merged into a single title. Default is true.
