@@ -1,8 +1,8 @@
 # RecordManager Usage
 
-Here are some basic instructions for using RecordManager. 
+Here are some basic instructions for using RecordManager.
 
-See [Command-Line Reference](Command-Line-Usage) for full documentation on the command-line programs and their parameters.
+Main functionality is accessed using the `./console` utility. Run it without parameters for a summary of available functionality. Use the `--help` parameter with a command to see its options, e.g. `./console solr:update-index --help`. You can abbreviate commands as long as they remain unambiguous, e.g. `./console so:up` for "solr:update-index".
 
 ## General Workflow
 
