@@ -121,7 +121,7 @@ dedupid=...  | deduped = Add dedup id's to records that have duplicates
              | always  = Always add dedup id's to the records (for non-duplicate records this is the prefixed record id to keep it unique)
              | Otherwise dedup id's are not added to the records
 
-###xpath parameter Examples
+### xpath Parameter Examples
 
 To export MARC records that have a 740 field:
 
