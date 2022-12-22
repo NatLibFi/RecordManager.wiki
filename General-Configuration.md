@@ -101,7 +101,7 @@ Deduplication does not really have configuration, but it is possible to list inv
 
 Setting          | Description
 :----------------|:----------------
-invalid_ids[]    | List of invalid identifiers that should be ignored in deduplication. The format of each entry is "identifier|beginning of title". This makes it possible to list e.g. an ISBN and the invalid title it's associated with while letting the ISBN still work the correct title.
+invalid_ids[]    | List of invalid identifiers that should be ignored in deduplication. The format of each entry is "identifier\|beginning of title". This makes it possible to list e.g. an ISBN and the invalid title it's associated with while letting the ISBN still work the correct title.
 
 
 ## OAI-PMH
