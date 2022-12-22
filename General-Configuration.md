@@ -95,6 +95,15 @@ format_in_allfields | Whether the format (e.g. "Book") should be added to allfie
 unicode_normalization_form | Unicode normalization form to use. Valid values: NFC, NFD, NFKC and NFKD. See e.g. the [Wikipedia entry](http://en.wikipedia.org/wiki/Unicode_equivalence#Normalization) for more information.
 hierarchical_facets[] | An array defining hierarchical facets. These facet fields have special handling that makes them compatible with VuFind's hierarchical facets. The levels in a hierarchical facets are delimited with a slash, e.g. "MainLibrary/Fiction"
 
+## Deduplication
+
+Deduplication does not really have configuration, but it is possible to list invalid identifiers that cause wrong records to match. This is typically caused by an invalid ISBN. While fixing the metadata at the source is the preferred approach, sometimes this is not feasible, and if the ISBN is printed on the book, it's a hard decision to remove it even if it's invalid.
+
+Setting          | Description
+:----------------|:----------------
+invalid_ids[]    | List of invalid identifiers that should be ignored in deduplication. The format of each entry is "identifier|beginning of title". This makes it possible to list e.g. an ISBN and the invalid title it's associated with while letting the ISBN still work the correct title.
+
+
 ## OAI-PMH
 
 These settings are specific to the OAI-PMH provider. It is not a mandatory part of RecordManager, but with it RecordManager can be used as an OAI-PMH aggregator. See [Setting up the OAI-PMH Provider](Setting-up-the-OAI-PMH-Provider) for more information on setting up the OAI-PMH provider.
