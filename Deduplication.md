@@ -1,7 +1,11 @@
 RecordManager uses a custom algorithm for deduplication. The algorithm is based on decisions. 
 Deduplication will process, one by one, all records that are marked as needing update. The deduplication process will find a single duplicate for each processed record. If a duplicate is found, it is also marked as processed. When all records are processed, their duplicates will be found incrementally.
 
-Deduplicated records are marked with the same dedup id in the Mongo database. The old method of indexing these records in Solr was to index the dedup id and use Solr's field collapsing to deduplicate the results on the fly. This had some scalability issues, so the new method is to index all the deduplicated records while also creating a merged record for searching. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind (see https://vufind.org/wiki/deduplication).
+Deduplicated records are marked with the same dedup id in the database. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind (see https://vufind.org/wiki/deduplication).
+
+## Managing Deduplication
+
+In most cases deduplication just works by setting `dedup = true` for two or more data sources and running `./console records:deduplicate` regularly e.g. via cron. There are, however, situations where manual intervention is required. One such case is when wrong records have been associated with the same dedup group due to e.g. an invalid ISBN in some of them. In that case the invalid ISBN and the associated title can be added to the [configuration](General-Configuration#deduplication). It may not be enough to re-deduplicate a single record if there are multiple bad matches. In that case the command `./console records:check-dedup --single=record_id --strict` may be used to check all members of dedup group.
 
 ## Deduplication Algorithm
 
