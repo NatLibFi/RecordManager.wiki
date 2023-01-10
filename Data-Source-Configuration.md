@@ -35,6 +35,7 @@ solrIdPrefix     | By default all records are indexed with their IDs prefixed wi
 institutionInBuilding | How institution is converted to building field. See below for possible values. See also addInstitutionToBuildingBeforeMapping.
 addInstitutionToBuildingBeforeMapping | Whether the institution conversion above is done before the mapping files are processed. Defaults to false, which means that building field is prefixed with the institution _after_ any mapping files are processed.
 extraFields[]   | An array of static fields to add to each record when sending them to solr. Format is fieldname:value, e.g. `extraFields[] = "building:mainLibrary"` or `extraFields[] = "sector_str_mv:library"`
+fieldRules[]    | An array of rules for changing fields before they're sent to Solr. Allows deleting, copying and moving of fields. See below for more information.
 driverParams[]  | An array of driver-specific parameters that control driver behavior. Format is fieldname:value, e.g. `driverParams[] = "holdingsInBuilding=true"`. See below for available driver parameters.
 enrichments[]   | An array of enrichment classes to use for the records, e.g. `enrichments[] = "MarcOnkiLightEnrichment"`
 suppressOnField[field] | Filters that allow records to be suppressed based on the Solr field contents (before applying any mappings). The setting may contain multiple values separated with a pipe character, or a regular expression surrounded by slashes. Examples: `suppressOnField[building] = "Closed\|Process"` or `suppressOnField[institution] = "/[Ii]naccessible/"`. Note that the data the data source needs to be reharvested or renormalized (`php manage.php --func=renormalize --source=xyz`) for changes to take effect.
@@ -57,6 +58,27 @@ default          | Use institution setting from datasources.ini
 driver           | Use whatever the record driver provided in institution field
 source           | Use source id
 institution/source | Use institution and source id separated with a slash
+
+### Field processing rules in fieldRules[]
+
+Field processing rules allow deleting, copying and moving of fields before they are sent to Solr. Rules are processed in order before processing mappings and converting hierarchical facets.
+
+The following rules are available:
+
+Rule                         | Description
+:----------------------------|:----------------------------
+`delete <field>`             | Removes a field if it exists.
+`copy <from> <to> [default]` | Copies field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
+`move <from> <to> [default]` | Moves field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
+
+If the target field exists, a single value is converted to an array as necessary, and new values are appended to it.
+
+Examples:
+
+    fieldRules[] = "delete collection"
+    fieldRules[] = "copy building building2_str_mv MAIN"
+    fieldRules[] = "move author author2"
+
 
 ### Possible Settings for driverParams
 
