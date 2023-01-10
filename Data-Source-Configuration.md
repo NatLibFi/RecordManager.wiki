@@ -131,6 +131,14 @@ It is possible to define an array of files for handling different levels for hie
 
 This means that for a hierarchical field the first mapping is used for the first level, second for the second level and so on. This requires that the record driver provides the value of a single hierarchical facet as an array. See src/RecordManager/Base/Record/Marc.php::getBuilding() for an example. See also the hierarchical_facets[] setting in [general configuration](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#solr) for information on how to specify hierarchical facets.
 
+Note that if you want to replace "any value" with a string as a catch-all using `.*` (you could use `##default` as well), you'll need to anchor it to the beginning to avoid matching multiple times:
+
+    ^.* = foo
+
+This is the same as:
+
+    ##default = foo
+
 ## OAI-PMH Harvesting Specific Settings
 
 Setting          | Description
