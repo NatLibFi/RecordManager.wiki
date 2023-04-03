@@ -88,6 +88,7 @@ accessRestrictions | Overrides the access restrictions for records. Default is '
 splitTitles      | Lido: Split titles at the end of the first sentence. Some heuristics are applied when searching for the end of the sentence. If a title is split, the full title is recorded in description field. Default is false.
 mergeTitleValues | Lido: Whether repeated appellationValue elements are merged into a single title. Default is true.
 mergeTitleSets   | Lido: Whether titleSet elements are merged into a single title. Default is true.
+allowTitleToMatchFormat | Lido: Do not replace title with description when title equals format (objectWorkType). Default is false.
 holdingsInBuilding | Marc: Whether to include holdings locations (852b) in building field. Default is true.
 idIn999          | Marc: Whether the real record ID is in 999c field (Koha style). Default is false.
 003InLinkingID   | Marc: Whether links from component parts to the host records include 003 field. Default is false.
