@@ -4,6 +4,8 @@ Here are some basic instructions for using RecordManager.
 
 Main functionality is accessed using the `./console` utility. Run it without parameters for a summary of available functionality. Use the `--help` parameter with a command to see its options, e.g. `./console solr:update-index --help`. You can abbreviate commands as long as they remain unambiguous, e.g. `./console so:up` for "solr:update-index".
 
+Note that by default RecordManager does not follow HTTP redirects (status 302). You can enable redirects with the appropriate setting in recordmanager.ini [HTTP section](General-Configuration#HTTP).
+
 ## General Workflow
 
 The general workflow is:
