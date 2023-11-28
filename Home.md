@@ -18,6 +18,8 @@ RecordManager uses MongoDB or MySQL/MariaDB as the database for storing and proc
 
 The basic idea is that metadata can be harvested from multiple data sources and indexed into a single Solr index. To make sure records from different sources can be identified and kept separate, RecordManager prepends any ID fields with the data source ID (e.g. local record ID 123 becomes source.123). This means that any software using the Solr index can identify the source of the record, but must also take care to strip the prefix before, for instance, linking to a UI in the source system or fetching holdings information via an API.
 
+The original records are kept mostly as-is in RecordManager. This allows one to harvest or import everything once and then work on the set of records. They can be e.g. converted to other formats for OAI-PMH (this would happen on the fly) or indexed into Solr where all records share a set of common index fields in addition to the original metadata.
+
 # Installation 
 
 See the accompanying README.md file for short installation instructions.
