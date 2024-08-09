@@ -198,6 +198,8 @@ type             | Only valid value is sierra. This tells RecordManager to harve
 url              | Base address of the REST API without the version. E.g. url = https://sandbox.iii.com/iii/sierra-api
 sierraApiKey     | API key for the REST API
 sierraApiSecret  | API secret for the REST API
+sierraApiVersion | API version to use. Default is 6.
+sierraApiEndpoint | API endpoint to use. Possible values are `bibs` for bibliographic records (default) and `authorities` for authority records.
 batchSize        | Number of records to request in a single response. A higher number means less requests, but the Sierra API may choke with too high numbers and never return the results. Default is 100. 
 suppressedBibCode3 | BIB codes to suppress (RecordManager will process these like they were deleted records)
 suppressedRecords | Whether to request only suppressed or non-suppressed records. Normally not needed as it's important to fetch both and let RecordManager filter the results.
