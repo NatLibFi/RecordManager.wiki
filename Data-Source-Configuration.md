@@ -169,6 +169,10 @@ This is the same as:
 Setting          | Description
 :----------------|:----------------
 url              | OAI-PMH provider base URL. Note that by default RecordManager does not follow HTTP 302 redirects, so make sure to use https to access a secure server. See also [HTTP Settings](https://github.com/NatLibFi/RecordManager/wiki/General-Configuration#http) for more settings to control the HTTP client.
+headers          | Array of HTTP headers to send with each request.
+username         | Optional username for HTTP authentication.
+password         | Optional password for HTTP authentication.
+authType         | Optional authentication type for HTTP authentication. Possible values are basic (default), digest and ntlm.
 set              | Identifier of a set to harvest (normally found in the setSpec tag of an OAI-PMH ListSets response).  Omit this setting to harvest all records.
 metadataPrefix   | Format to harvest. The default is oai_dc.
 idSearch[]       |
@@ -186,6 +190,9 @@ Setting          | Description
 :----------------|:----------------
 type             | Only valid value is sfx. This tells RecordManager to harvest SFX exports via HTTP.
 url              | HTTP address of the export directory on the SFX server
+username         | Optional username for HTTP authentication.
+password         | Optional password for HTTP authentication.
+authType         | Optional authentication type for HTTP authentication. Possible values are basic (default), digest and ntlm.
 filePrefix       | File name prefix used to distinquish the files to be processed from any other export files
 
 The SFX harvest requires that an SFX export be scheduled to run on the SFX server and the results exposed via the proxy Apache on the SFX server. See [Harvesting SFX Objects](Harvesting SFX Objects) for information on how to set up the SFX side.
