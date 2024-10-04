@@ -67,16 +67,24 @@ The following rules are available:
 
 Rule                         | Description
 :----------------------------|:----------------------------
-`delete <field>`             | Removes a field if it exists.
-`copy <from> <to> [default]` | Copies field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
-`move <from> <to> [default]` | Moves field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
+`delete <field> [params]`    | Removes a field if it exists.
+`copy <from> <to> [params]`  | Copies field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
+`move <from> <to> [params]`  | Moves field \<from\> to \<to\>. A default value can be specified in case the \<from\> field is empty or doesn't exist.
 
 If the target field exists, a single value is converted to an array as necessary, and new values are appended to it.
+
+Params may be a single word for a default value or a set of further expressions:
+
+* `match="value"`      Only do the operation if field contents matches the given value.
+* `match="/regexp/"`   Only do the operation if field contents matches the given regular expression.
+* `match="/regexp/i"`  Only do the operation if field contents matches the given regular expression (case insensitive).
+* `default="value"`    Use default value if a value does not exist or doesn't match any regular expression.
 
 Examples:
 
     fieldRules[] = "delete collection"
     fieldRules[] = "copy building building2_str_mv MAIN"
+    fieldRules[] = 'copy building building2_str_mv match="/^(MAIN|SUB)$/" default="MAIN"'
     fieldRules[] = "move author author2"
 
 
