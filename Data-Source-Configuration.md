@@ -117,8 +117,8 @@ addIdToHierarchyTitle  | Ead, Ead3, Marc: Whether to prefix a hierarchy title wi
 
 Setting          | Description
 :----------------|:----------------
-prependParentTitleWithUnitId=true | Ead: Prepend the unit id to the parent title (default is false)
-nonInheritedFields=tag,tag2,tag3 | Ead: List of elements that should not be inherited by child records
+recordSplitterParams[prependParentTitleWithUnitId] = true  | Ead, Ead3: Prepend the unit id to the parent title (default is false)
+recordSplitterParams[nonInheritedFields] = "tag,tag2,tag3" | Ead, Ead3: List of elements that should not be inherited by child records
 
 ### Mapping Files
 
