@@ -13,25 +13,29 @@ If deduplication is enabled or disabled with the `dedup` setting above for an ex
 
 ## Deduplication Algorithm
 
-This is the flow for finding a duplicate for a record (17 Feb 2014, subject to change):
+This is the process for finding a duplicate for a record (28 Feb 2025).
+
+Changes:
+- 28 Feb 2025: Require titles or short titles to be similar before allowing a match by ISBN or other identifier. This check was added to avoid invalid ISBN numbers from causing wrong records to be matched.
 
 1. Find candidates for deduplication using ISBNs first, other ID fields (MARC 015, 016 and 024) second and title keys (see below) then as a last resort
 2. Discard if the candidate is from the same source or deleted
 3. Discard if formats don't match
-4. Discard if the candidate has a matching ISBN and a previous ISBN match failed
-5. Discard if the candidate has a matching ID field and a previous ID match failed
-6. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
-7. Positive match if a common ISBN is found, no further checks performed
-8. Positive match if a common ID is found, no further checks performed
-9. Discard if both records have ISSN's but none match
-10. Discard if publication years don't match
-11. Discard if page counts are not within 10 pages
-12. Discard if any series ISSN's don't match
-13. Discard if any series numberings don't match
-14. Discard if the normalized title for either record is empty
-15. Discard if levenshtein distance between the titles is equal or more than 10%
-16. Discard if authors don't match (see below) or levenshtein distance between them is equal or more than 20%
-17. Positive match
+4. Discard if the normalized title for either record is empty
+5. Discard if levenshtein distance between the titles is equal or more than 10% AND levenshtein distance between short titles is equal or more than 10%
+6. Discard if the candidate has a matching ISBN and a previous ISBN match failed
+7. Discard if the candidate has a matching ID field and a previous ID match failed
+8. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
+9. Positive match if a common ISBN is found, no further checks performed
+10. Positive match if a common ID is found, no further checks performed
+11. Discard if both records have ISSN's but none match
+12. Discard if publication years don't match
+13. Discard if page counts are not within 10 pages
+14. Discard if any series ISSN's don't match
+15. Discard if any series numberings don't match
+16. Discard if levenshtein distance between the titles is equal or more than 10%
+17. Discard if authors don't match (see below) or levenshtein distance between them is equal or more than 20%
+18. Positive match
 
 ### String Normalization
 
