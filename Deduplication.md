@@ -5,7 +5,7 @@ Deduplicated records are marked with the same dedup id in the database. During t
 
 ## Managing Deduplication
 
-In most cases deduplication just works by setting `dedup = true` for two or more data sources and running `./console records:deduplicate` regularly e.g. via cron. There are, however, situations where manual intervention is required. One such case is when wrong records have been associated with the same dedup group due to e.g. an invalid ISBN in some of them. In that case the invalid ISBN and the associated title can be added to the [configuration](General-Configuration#deduplication). It may not be enough to re-deduplicate a single record if there are multiple bad matches. In that case the command `./console records:check-dedup --single=record_id --strict` may be used to check all members of dedup group.
+In most cases deduplication just works by setting `dedup = true` for two or more data sources, importing some records and running `./console records:deduplicate` regularly e.g. via cron. There are, however, situations where manual intervention is required. One such case is when wrong records have been associated with the same dedup group due to e.g. an invalid ISBN in some of them. In that case the invalid ISBN and the associated title can be added to the [configuration](General-Configuration#deduplication). It may not be enough to re-deduplicate a single record if there are multiple bad matches. In that case the command `./console records:check-dedup --single=record_id --strict` may be used to check all members of dedup group.
 
 ### Turning Deduplication On Or Off
 
