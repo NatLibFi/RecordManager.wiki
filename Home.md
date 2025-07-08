@@ -47,7 +47,7 @@ See the [Usage](wiki/Usage) wiki page for basic instructions.
 
 # Command Line Functions
 
-See the [Command Line Reference](wiki/Command Line) for more information.
+See the [Command Line Reference](wiki/Command-Line-Usage) for more information.
 
 # Additional Information
 
