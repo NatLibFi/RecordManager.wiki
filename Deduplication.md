@@ -26,7 +26,7 @@ Changes:
 6. Discard if the candidate has a matching ISBN and a previous ISBN match failed
 7. Discard if the candidate has a matching ID field and a previous ID match failed
 8. Discard if the candidate has already been deduplicated with a record from the same source as the one being processed
-9. Positive match if a common ISBN is found, no further checks performed
+9. Positive match if a common ISBN is found and titles are close enough, no further checks performed
 10. Positive match if a common ID is found, no further checks performed
 11. Discard if both records have ISSN's but none match
 12. Discard if publication years don't match
