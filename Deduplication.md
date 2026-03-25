@@ -1,7 +1,66 @@
-RecordManager uses a custom algorithm for deduplication. The algorithm is based on decisions. 
-Deduplication will process, one by one, all records that are marked as needing update. The deduplication process will find a single duplicate for each processed record. If a duplicate is found, it is also marked as processed. When all records are processed, their duplicates will be found incrementally.
+## Fundamentals of Deduplication
 
-Deduplicated records are marked with the same dedup id in the database. During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind (see https://vufind.org/wiki/deduplication).
+The general idea with deduplication is to find duplicate records and link them together in RecordManager's database. Each set of duplicate records (dedup group) is assigned a dedup identifier (or merge identifier). When the records are indexed into Solr, each record is indexed individually, and each dedup group is also indexed as a merged record that combines metadata from each individual record and includes a list of IDs of included individual records.
+
+During the Solr query the individual records are filtered out from the results, but the merged records received from Solr are replaced in the result list with individual records according to a defined priority. There is basic built-in support for this in VuFind (see https://vufind.org/wiki/indexing:deduplication).
+
+### Example
+
+Let's consider the following records for an example:
+
+Single record from source A:
+
+```
+id: 123
+Title: RecordManager is Awesome
+Subject: metadata
+Subject: Solr
+```
+
+Single record from source B:
+
+```
+id: 456
+Title: RecordManager is Awesome
+Subject: metadata
+Subject: searching
+```
+
+When the deduplication algorithm determines that these records are duplicates, it adds them to a new dedup group (this record doesn't include the metadata, but just its own ID and the IDs of the individual records):
+
+```
+id: 1
+ids: [A.123, B.456]
+```
+
+When the records are indexed in Solr, the following Solr records are created (not complete records, just for illustration):
+
+```
+id: A.123
+record_format: marc
+merged_child_boolean: true
+title: RecordManager is Awesome
+topic: [metadata, Solr]
+```
+
+```
+id: B.456
+record_format: marc
+merged_child_boolean: true
+title: RecordManager is Awesome
+topic: [metadata, searching]
+```
+
+```
+id: 1
+record_format: merged
+merged_boolean: true
+title: RecordManager is Awesome
+topic: [metadata, Solr, searching]
+local_ids_str_mv: [A.123, B.456]
+```
+
+The `merged_child_boolean` and `merged_boolean` fields allow VuFind to filter out individual records during search when deduplication is enabled, or to filter out merged records when deduplication is disabled. See [VuFind wiki](https://vufind.org/wiki/indexing:deduplication) for more details.
 
 ## Managing Deduplication
 
@@ -12,6 +71,9 @@ In most cases deduplication just works by setting `dedup = true` for two or more
 If deduplication is enabled or disabled with the `dedup` setting above for an existing data source, it needs to be renormalized using the `./console records:renormalize --source=source_id` command to add or remove deduplication keys that are used to find candidate records for deduplication.
 
 ## Deduplication Algorithm
+
+RecordManager uses a custom algorithm for deduplication. The algorithm is based on decisions. 
+Deduplication will process, one by one, all records that are marked as needing update. The deduplication process will find a single duplicate for each processed record. If a duplicate is found, it is also marked as processed. When all records are processed, their duplicates will be found incrementally.
 
 This is the process for finding a duplicate for a record (28 Feb 2025).
 
