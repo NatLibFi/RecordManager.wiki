@@ -23,6 +23,31 @@ The `records:harvest` command can be used to harvest metadata records from diffe
 
 It is recommended to automate harvesting at suitable intervals e.g. with cron.
 
+Occasionally you may need to do a full re-harvest of a source that's got our of sync. `--reharvest` will harvest all records from the beginning and mark deleted any records that were not received during harvesting.
+
+Sometimes harvesting can be interrupted. Increasing retries may help; see [Harvesting] section in recordmanager.ini), but if you need to manually resume, `--start-position` can be used to resume harvesting from a specific position. For OAI-PMH this would be a resumption token that the server previously returned. Note that if you pick the token from a URL that RecordManager prints, you'll have to URL-decode it for the command line. Example:
+
+Last harvesting request in RecordManager's output:
+
+`2026-04-02 13:31:04 [4633] [INFO] [OaiPmh] [example] Sending request https://localhost/oai-server?resumptionToken=123%3Afoo%3Abar&verb=ListRecords`
+
+URL-encoded resumption token is `123%3Afoo%3Abar`. It can be decoded e.g. with PHP:
+
+`php -r 'echo urldecode("123%3Afoo%3Abar") . PHP_EOL;'`
+
+This results in `123:foo:bar`, which can be used in the --start-position parameter:
+
+`./console records:harvest --start-position=123:foo:bar`
+
+If you need to combine `--start-position` with `--reharvest`, you'll need to indicate the start time of the initial harvesting run so that it knows the correct threshold for marking unseen records deleted. RecordManager logs the start time like this:
+
+`2026-04-02 13:31:04 [4633] [INFO] [OaiPmh] [example] Reharvest date threshold: 2026-04-02T10:31:04Z`
+
+This can be used on the command line when resuming:
+
+`./console records:harvest --start-position=123:foo:bar --reharvest=2026-04-02T10:31:04Z`
+
+
 ## Deduplication
 
 When deduplication is enabled for data sources, the records need to go through deduplication process run with the `records:deduplicate` command. This command will go through all records marked for deduplication and find duplicates using so-called deduplication keys. See [Deduplication](Deduplication) for more information.
